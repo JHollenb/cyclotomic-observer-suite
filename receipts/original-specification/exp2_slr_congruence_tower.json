@@ -1,0 +1,2250 @@
+{
+  "inputs": {
+    "center_levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "companion": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "golden_dyadic_levels": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "golden_matrix": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "primes": [
+      2,
+      109
+    ],
+    "ramified_k": [
+      2,
+      3,
+      4
+    ],
+    "ramified_ranks": [
+      2,
+      3
+    ],
+    "rank3_dyadic_levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ranks": [
+      2,
+      3,
+      4
+    ]
+  },
+  "measured": {
+    "centers": {
+      "109/2": [
+        {
+          "elements": [
+            1,
+            108
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            108
+          ],
+          "size": 2
+        },
+        {
+          "elements": [
+            1,
+            11880
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            11880
+          ],
+          "size": 2
+        },
+        {
+          "elements": [
+            1,
+            1295028
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            1295028
+          ],
+          "size": 2
+        },
+        {
+          "elements": [
+            1,
+            141158160
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            141158160
+          ],
+          "size": 2
+        },
+        {
+          "elements": [
+            1,
+            15386239548
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            15386239548
+          ],
+          "size": 2
+        },
+        {
+          "elements": [
+            1,
+            1677100110840
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            1677100110840
+          ],
+          "size": 2
+        }
+      ],
+      "109/3": [
+        {
+          "elements": [
+            1,
+            45,
+            63
+          ],
+          "generator_orders": [
+            3
+          ],
+          "generators": [
+            63
+          ],
+          "size": 3
+        },
+        {
+          "elements": [
+            1,
+            499,
+            11381
+          ],
+          "generator_orders": [
+            3
+          ],
+          "generators": [
+            499
+          ],
+          "size": 3
+        },
+        {
+          "elements": [
+            1,
+            202476,
+            1092552
+          ],
+          "generator_orders": [
+            3
+          ],
+          "generators": [
+            202476
+          ],
+          "size": 3
+        },
+        {
+          "elements": [
+            1,
+            58073828,
+            83084332
+          ],
+          "generator_orders": [
+            3
+          ],
+          "generators": [
+            83084332
+          ],
+          "size": 3
+        },
+        {
+          "elements": [
+            1,
+            4317829162,
+            11068410386
+          ],
+          "generator_orders": [
+            3
+          ],
+          "generators": [
+            4317829162
+          ],
+          "size": 3
+        },
+        {
+          "elements": [
+            1,
+            604381171573,
+            1072718939267
+          ],
+          "generator_orders": [
+            3
+          ],
+          "generators": [
+            604381171573
+          ],
+          "size": 3
+        }
+      ],
+      "109/4": [
+        {
+          "elements": [
+            1,
+            33,
+            76,
+            108
+          ],
+          "generator_orders": [
+            4
+          ],
+          "generators": [
+            33
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            5744,
+            6137,
+            11880
+          ],
+          "generator_orders": [
+            4
+          ],
+          "generators": [
+            6137
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            172078,
+            1122951,
+            1295028
+          ],
+          "generator_orders": [
+            4
+          ],
+          "generators": [
+            1122951
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            40317977,
+            100840184,
+            141158160
+          ],
+          "generator_orders": [
+            4
+          ],
+          "generators": [
+            100840184
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            2581164875,
+            12805074674,
+            15386239548
+          ],
+          "generator_orders": [
+            4
+          ],
+          "generators": [
+            12805074674
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            171829799914,
+            1505270310927,
+            1677100110840
+          ],
+          "generator_orders": [
+            4
+          ],
+          "generators": [
+            1505270310927
+          ],
+          "size": 4
+        }
+      ],
+      "2/2": [
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        },
+        {
+          "elements": [
+            1,
+            3
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            3
+          ],
+          "size": 2
+        },
+        {
+          "elements": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "generator_orders": [
+            2,
+            2
+          ],
+          "generators": [
+            7,
+            5
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            7,
+            9,
+            15
+          ],
+          "generator_orders": [
+            2,
+            2
+          ],
+          "generators": [
+            15,
+            9
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            15,
+            17,
+            31
+          ],
+          "generator_orders": [
+            2,
+            2
+          ],
+          "generators": [
+            31,
+            17
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            31,
+            33,
+            63
+          ],
+          "generator_orders": [
+            2,
+            2
+          ],
+          "generators": [
+            63,
+            33
+          ],
+          "size": 4
+        }
+      ],
+      "2/3": [
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        },
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        },
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        },
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        },
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        },
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        }
+      ],
+      "2/4": [
+        {
+          "elements": [
+            1
+          ],
+          "generator_orders": [],
+          "generators": [],
+          "size": 1
+        },
+        {
+          "elements": [
+            1,
+            3
+          ],
+          "generator_orders": [
+            2
+          ],
+          "generators": [
+            3
+          ],
+          "size": 2
+        },
+        {
+          "elements": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "generator_orders": [
+            2,
+            2
+          ],
+          "generators": [
+            7,
+            3
+          ],
+          "size": 4
+        },
+        {
+          "elements": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ],
+          "generator_orders": [
+            2,
+            4
+          ],
+          "generators": [
+            15,
+            3
+          ],
+          "size": 8
+        },
+        {
+          "elements": [
+            1,
+            7,
+            9,
+            15,
+            17,
+            23,
+            25,
+            31
+          ],
+          "generator_orders": [
+            2,
+            4
+          ],
+          "generators": [
+            31,
+            7
+          ],
+          "size": 8
+        },
+        {
+          "elements": [
+            1,
+            15,
+            17,
+            31,
+            33,
+            47,
+            49,
+            63
+          ],
+          "generator_orders": [
+            2,
+            4
+          ],
+          "generators": [
+            63,
+            15
+          ],
+          "size": 8
+        }
+      ]
+    },
+    "dyadic_lifts": [
+      {
+        "A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "first_square": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "second_prediction": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "second_square": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "A": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          1,
+          0,
+          4,
+          1
+        ],
+        "first_square": [
+          1,
+          0,
+          4,
+          1
+        ],
+        "second_prediction": [
+          1,
+          0,
+          8,
+          1
+        ],
+        "second_square": [
+          1,
+          0,
+          8,
+          1
+        ]
+      },
+      {
+        "A": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "first_square": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "second_prediction": [
+          1,
+          8,
+          0,
+          1
+        ],
+        "second_square": [
+          1,
+          8,
+          0,
+          1
+        ]
+      },
+      {
+        "A": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          5,
+          4,
+          4,
+          5
+        ],
+        "first_square": [
+          5,
+          4,
+          4,
+          5
+        ],
+        "second_prediction": [
+          1,
+          8,
+          8,
+          1
+        ],
+        "second_square": [
+          1,
+          8,
+          8,
+          1
+        ]
+      },
+      {
+        "A": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "first_square": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "second_prediction": [
+          9,
+          0,
+          0,
+          9
+        ],
+        "second_square": [
+          9,
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "A": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          1,
+          0,
+          4,
+          1
+        ],
+        "first_square": [
+          1,
+          0,
+          4,
+          1
+        ],
+        "second_prediction": [
+          9,
+          0,
+          8,
+          9
+        ],
+        "second_square": [
+          9,
+          0,
+          8,
+          9
+        ]
+      },
+      {
+        "A": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "first_square": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "second_prediction": [
+          9,
+          8,
+          0,
+          9
+        ],
+        "second_square": [
+          9,
+          8,
+          0,
+          9
+        ]
+      },
+      {
+        "A": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "SL2_lifts_mod_8": 8,
+        "SL2_lifts_with_wrong_square": 0,
+        "first_prediction": [
+          5,
+          4,
+          4,
+          5
+        ],
+        "first_square": [
+          5,
+          4,
+          4,
+          5
+        ],
+        "second_prediction": [
+          9,
+          8,
+          8,
+          9
+        ],
+        "second_square": [
+          9,
+          8,
+          8,
+          9
+        ]
+      }
+    ],
+    "orders": {
+      "companion_109": [
+        {
+          "central_scalar": 63,
+          "e": 1,
+          "matrix_order": 11991,
+          "projective_order": 3997,
+          "verified": true
+        },
+        {
+          "central_scalar": 499,
+          "e": 2,
+          "matrix_order": 1307019,
+          "projective_order": 435673,
+          "verified": true
+        },
+        {
+          "central_scalar": 202476,
+          "e": 3,
+          "matrix_order": 142465071,
+          "projective_order": 47488357,
+          "verified": true
+        }
+      ],
+      "companion_2": [
+        {
+          "central_scalar": 1,
+          "e": 1,
+          "matrix_order": 7,
+          "projective_order": 7,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 2,
+          "matrix_order": 14,
+          "projective_order": 14,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 3,
+          "matrix_order": 28,
+          "projective_order": 28,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 4,
+          "matrix_order": 56,
+          "projective_order": 56,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 5,
+          "matrix_order": 112,
+          "projective_order": 112,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 6,
+          "matrix_order": 224,
+          "projective_order": 224,
+          "verified": true
+        }
+      ],
+      "embedded_golden_109": [
+        {
+          "central_scalar": 1,
+          "e": 1,
+          "matrix_order": 54,
+          "projective_order": 54,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 2,
+          "matrix_order": 5886,
+          "projective_order": 5886,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 3,
+          "matrix_order": 641574,
+          "projective_order": 641574,
+          "verified": true
+        }
+      ],
+      "embedded_golden_2": [
+        {
+          "central_scalar": 1,
+          "e": 1,
+          "matrix_order": 3,
+          "projective_order": 3,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 2,
+          "matrix_order": 3,
+          "projective_order": 3,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 3,
+          "matrix_order": 6,
+          "projective_order": 6,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 4,
+          "matrix_order": 12,
+          "projective_order": 12,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 5,
+          "matrix_order": 24,
+          "projective_order": 24,
+          "verified": true
+        },
+        {
+          "central_scalar": 1,
+          "e": 6,
+          "matrix_order": 48,
+          "projective_order": 48,
+          "verified": true
+        }
+      ],
+      "golden_109": [
+        {
+          "central_scalar": 108,
+          "e": 1,
+          "matrix_order": 54,
+          "projective_order": 27,
+          "verified": true
+        },
+        {
+          "central_scalar": 11880,
+          "e": 2,
+          "matrix_order": 5886,
+          "projective_order": 2943,
+          "verified": true
+        },
+        {
+          "central_scalar": 1295028,
+          "e": 3,
+          "matrix_order": 641574,
+          "projective_order": 320787,
+          "verified": true
+        }
+      ],
+      "golden_2": [
+        {
+          "central_scalar": 5,
+          "e": 3,
+          "matrix_order": 6,
+          "projective_order": 3,
+          "verified": true
+        },
+        {
+          "central_scalar": 9,
+          "e": 4,
+          "matrix_order": 12,
+          "projective_order": 6,
+          "verified": true
+        },
+        {
+          "central_scalar": 17,
+          "e": 5,
+          "matrix_order": 24,
+          "projective_order": 12,
+          "verified": true
+        },
+        {
+          "central_scalar": 33,
+          "e": 6,
+          "matrix_order": 48,
+          "projective_order": 24,
+          "verified": true
+        },
+        {
+          "central_scalar": 65,
+          "e": 7,
+          "matrix_order": 96,
+          "projective_order": 48,
+          "verified": true
+        }
+      ]
+    },
+    "ramified": {
+      "2/2": {
+        "d": 2,
+        "d_layer_quotient_size": 64,
+        "layers": [
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 3,
+            "m": 1,
+            "modulus_valuation": 4,
+            "quadratic_expected_level": 2,
+            "quadratic_measured_level": 2,
+            "square_measured_level": 2
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 4,
+            "m": 2,
+            "modulus_valuation": 5,
+            "quadratic_expected_level": 4,
+            "quadratic_measured_level": 4,
+            "square_measured_level": 4
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 5,
+            "m": 3,
+            "modulus_valuation": 6,
+            "quadratic_expected_level": 6,
+            "quadratic_measured_level": 6,
+            "square_measured_level": 5
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 6,
+            "m": 4,
+            "modulus_valuation": 7,
+            "quadratic_expected_level": 8,
+            "quadratic_measured_level": 8,
+            "square_measured_level": 6
+          }
+        ],
+        "one_layer_size": 8,
+        "threshold": 3,
+        "two_valuation": 2
+      },
+      "2/3": {
+        "d": 2,
+        "d_layer_quotient_size": 65536,
+        "layers": [
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 3,
+            "m": 1,
+            "modulus_valuation": 4,
+            "quadratic_expected_level": 2,
+            "quadratic_measured_level": 2,
+            "square_measured_level": 2
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 4,
+            "m": 2,
+            "modulus_valuation": 5,
+            "quadratic_expected_level": 4,
+            "quadratic_measured_level": 4,
+            "square_measured_level": 4
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 5,
+            "m": 3,
+            "modulus_valuation": 6,
+            "quadratic_expected_level": 6,
+            "quadratic_measured_level": 6,
+            "square_measured_level": 5
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 6,
+            "m": 4,
+            "modulus_valuation": 7,
+            "quadratic_expected_level": 8,
+            "quadratic_measured_level": 8,
+            "square_measured_level": 6
+          }
+        ],
+        "one_layer_size": 256,
+        "threshold": 3,
+        "two_valuation": 2
+      },
+      "3/2": {
+        "d": 4,
+        "d_layer_quotient_size": 4096,
+        "layers": [
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 5,
+            "m": 1,
+            "modulus_valuation": 6,
+            "quadratic_expected_level": 2,
+            "quadratic_measured_level": 2,
+            "square_measured_level": 2
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 6,
+            "m": 2,
+            "modulus_valuation": 7,
+            "quadratic_expected_level": 4,
+            "quadratic_measured_level": 4,
+            "square_measured_level": 4
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 7,
+            "m": 3,
+            "modulus_valuation": 8,
+            "quadratic_expected_level": 6,
+            "quadratic_measured_level": 6,
+            "square_measured_level": 6
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 8,
+            "m": 4,
+            "modulus_valuation": 9,
+            "quadratic_expected_level": 8,
+            "quadratic_measured_level": 8,
+            "square_measured_level": 8
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 9,
+            "m": 5,
+            "modulus_valuation": 10,
+            "quadratic_expected_level": 10,
+            "quadratic_measured_level": 10,
+            "square_measured_level": 9
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 10,
+            "m": 6,
+            "modulus_valuation": 11,
+            "quadratic_expected_level": 12,
+            "quadratic_measured_level": 12,
+            "square_measured_level": 10
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 11,
+            "m": 7,
+            "modulus_valuation": 12,
+            "quadratic_expected_level": 14,
+            "quadratic_measured_level": 14,
+            "square_measured_level": 11
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 12,
+            "m": 8,
+            "modulus_valuation": 13,
+            "quadratic_expected_level": 16,
+            "quadratic_measured_level": 16,
+            "square_measured_level": 12
+          }
+        ],
+        "one_layer_size": 8,
+        "threshold": 5,
+        "two_valuation": 4
+      },
+      "3/3": {
+        "d": 4,
+        "d_layer_quotient_size": 4294967296,
+        "layers": [
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 5,
+            "m": 1,
+            "modulus_valuation": 6,
+            "quadratic_expected_level": 2,
+            "quadratic_measured_level": 2,
+            "square_measured_level": 2
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 6,
+            "m": 2,
+            "modulus_valuation": 7,
+            "quadratic_expected_level": 4,
+            "quadratic_measured_level": 4,
+            "square_measured_level": 4
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 7,
+            "m": 3,
+            "modulus_valuation": 8,
+            "quadratic_expected_level": 6,
+            "quadratic_measured_level": 6,
+            "square_measured_level": 6
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 8,
+            "m": 4,
+            "modulus_valuation": 9,
+            "quadratic_expected_level": 8,
+            "quadratic_measured_level": 8,
+            "square_measured_level": 8
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 9,
+            "m": 5,
+            "modulus_valuation": 10,
+            "quadratic_expected_level": 10,
+            "quadratic_measured_level": 10,
+            "square_measured_level": 9
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 10,
+            "m": 6,
+            "modulus_valuation": 11,
+            "quadratic_expected_level": 12,
+            "quadratic_measured_level": 12,
+            "square_measured_level": 10
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 11,
+            "m": 7,
+            "modulus_valuation": 12,
+            "quadratic_expected_level": 14,
+            "quadratic_measured_level": 14,
+            "square_measured_level": 11
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 12,
+            "m": 8,
+            "modulus_valuation": 13,
+            "quadratic_expected_level": 16,
+            "quadratic_measured_level": 16,
+            "square_measured_level": 12
+          }
+        ],
+        "one_layer_size": 256,
+        "threshold": 5,
+        "two_valuation": 4
+      },
+      "4/2": {
+        "d": 8,
+        "d_layer_quotient_size": 16777216,
+        "layers": [
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 9,
+            "m": 1,
+            "modulus_valuation": 10,
+            "quadratic_expected_level": 2,
+            "quadratic_measured_level": 2,
+            "square_measured_level": 2
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 10,
+            "m": 2,
+            "modulus_valuation": 11,
+            "quadratic_expected_level": 4,
+            "quadratic_measured_level": 4,
+            "square_measured_level": 4
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 11,
+            "m": 3,
+            "modulus_valuation": 12,
+            "quadratic_expected_level": 6,
+            "quadratic_measured_level": 6,
+            "square_measured_level": 6
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 12,
+            "m": 4,
+            "modulus_valuation": 13,
+            "quadratic_expected_level": 8,
+            "quadratic_measured_level": 8,
+            "square_measured_level": 8
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 13,
+            "m": 5,
+            "modulus_valuation": 14,
+            "quadratic_expected_level": 10,
+            "quadratic_measured_level": 10,
+            "square_measured_level": 10
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 14,
+            "m": 6,
+            "modulus_valuation": 15,
+            "quadratic_expected_level": 12,
+            "quadratic_measured_level": 12,
+            "square_measured_level": 12
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 15,
+            "m": 7,
+            "modulus_valuation": 16,
+            "quadratic_expected_level": 14,
+            "quadratic_measured_level": 14,
+            "square_measured_level": 14
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 16,
+            "m": 8,
+            "modulus_valuation": 17,
+            "quadratic_expected_level": 16,
+            "quadratic_measured_level": 16,
+            "square_measured_level": 16
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 17,
+            "m": 9,
+            "modulus_valuation": 18,
+            "quadratic_expected_level": 18,
+            "quadratic_measured_level": 18,
+            "square_measured_level": 17
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 18,
+            "m": 10,
+            "modulus_valuation": 19,
+            "quadratic_expected_level": 20,
+            "quadratic_measured_level": 20,
+            "square_measured_level": 18
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 19,
+            "m": 11,
+            "modulus_valuation": 20,
+            "quadratic_expected_level": 22,
+            "quadratic_measured_level": 22,
+            "square_measured_level": 19
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 20,
+            "m": 12,
+            "modulus_valuation": 21,
+            "quadratic_expected_level": 24,
+            "quadratic_measured_level": 24,
+            "square_measured_level": 20
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 21,
+            "m": 13,
+            "modulus_valuation": 22,
+            "quadratic_expected_level": 26,
+            "quadratic_measured_level": 26,
+            "square_measured_level": 21
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 22,
+            "m": 14,
+            "modulus_valuation": 23,
+            "quadratic_expected_level": 28,
+            "quadratic_measured_level": 28,
+            "square_measured_level": 22
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 23,
+            "m": 15,
+            "modulus_valuation": 24,
+            "quadratic_expected_level": 30,
+            "quadratic_measured_level": 30,
+            "square_measured_level": 23
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 24,
+            "m": 16,
+            "modulus_valuation": 25,
+            "quadratic_expected_level": 32,
+            "quadratic_measured_level": 32,
+            "square_measured_level": 24
+          }
+        ],
+        "one_layer_size": 8,
+        "threshold": 9,
+        "two_valuation": 8
+      },
+      "4/3": {
+        "d": 8,
+        "d_layer_quotient_size": 18446744073709551616,
+        "layers": [
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 9,
+            "m": 1,
+            "modulus_valuation": 10,
+            "quadratic_expected_level": 2,
+            "quadratic_measured_level": 2,
+            "square_measured_level": 2
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 10,
+            "m": 2,
+            "modulus_valuation": 11,
+            "quadratic_expected_level": 4,
+            "quadratic_measured_level": 4,
+            "square_measured_level": 4
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 11,
+            "m": 3,
+            "modulus_valuation": 12,
+            "quadratic_expected_level": 6,
+            "quadratic_measured_level": 6,
+            "square_measured_level": 6
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 12,
+            "m": 4,
+            "modulus_valuation": 13,
+            "quadratic_expected_level": 8,
+            "quadratic_measured_level": 8,
+            "square_measured_level": 8
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 13,
+            "m": 5,
+            "modulus_valuation": 14,
+            "quadratic_expected_level": 10,
+            "quadratic_measured_level": 10,
+            "square_measured_level": 10
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 14,
+            "m": 6,
+            "modulus_valuation": 15,
+            "quadratic_expected_level": 12,
+            "quadratic_measured_level": 12,
+            "square_measured_level": 12
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 15,
+            "m": 7,
+            "modulus_valuation": 16,
+            "quadratic_expected_level": 14,
+            "quadratic_measured_level": 14,
+            "square_measured_level": 14
+          },
+          {
+            "additive_top_layer": false,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 16,
+            "m": 8,
+            "modulus_valuation": 17,
+            "quadratic_expected_level": 16,
+            "quadratic_measured_level": 16,
+            "square_measured_level": 16
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 17,
+            "m": 9,
+            "modulus_valuation": 18,
+            "quadratic_expected_level": 18,
+            "quadratic_measured_level": 18,
+            "square_measured_level": 17
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 18,
+            "m": 10,
+            "modulus_valuation": 19,
+            "quadratic_expected_level": 20,
+            "quadratic_measured_level": 20,
+            "square_measured_level": 18
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 19,
+            "m": 11,
+            "modulus_valuation": 20,
+            "quadratic_expected_level": 22,
+            "quadratic_measured_level": 22,
+            "square_measured_level": 19
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 20,
+            "m": 12,
+            "modulus_valuation": 21,
+            "quadratic_expected_level": 24,
+            "quadratic_measured_level": 24,
+            "square_measured_level": 20
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 21,
+            "m": 13,
+            "modulus_valuation": 22,
+            "quadratic_expected_level": 26,
+            "quadratic_measured_level": 26,
+            "square_measured_level": 21
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 22,
+            "m": 14,
+            "modulus_valuation": 23,
+            "quadratic_expected_level": 28,
+            "quadratic_measured_level": 28,
+            "square_measured_level": 22
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 23,
+            "m": 15,
+            "modulus_valuation": 24,
+            "quadratic_expected_level": 30,
+            "quadratic_measured_level": 30,
+            "square_measured_level": 23
+          },
+          {
+            "additive_top_layer": true,
+            "entrywise_expansion_residual_valuations": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "linear_expected_level": 24,
+            "m": 16,
+            "modulus_valuation": 25,
+            "quadratic_expected_level": 32,
+            "quadratic_measured_level": 32,
+            "square_measured_level": 24
+          }
+        ],
+        "one_layer_size": 256,
+        "threshold": 9,
+        "two_valuation": 8
+      }
+    }
+  },
+  "mechanics_checks": {
+    "centers/109/2": true,
+    "centers/109/3": true,
+    "centers/109/4": true,
+    "centers/2/2": true,
+    "centers/2/3": true,
+    "centers/2/4": true,
+    "companion_109/orders": true,
+    "companion_2/center trivial": true,
+    "companion_2/orders": true,
+    "determinant differential r=2": true,
+    "determinant differential r=3": true,
+    "embedded_golden_109/orders": true,
+    "embedded_golden_2/center trivial": true,
+    "embedded_golden_2/orders": true,
+    "exhaustive binary lifts": true,
+    "golden/3/prediction": true,
+    "golden/4/prediction": true,
+    "golden/5/prediction": true,
+    "golden/6/prediction": true,
+    "golden/7/prediction": true,
+    "golden_109/orders": true,
+    "golden_2/orders": true,
+    "ramified symbolic r=2": true,
+    "ramified symbolic r=3": true,
+    "ramified/2/2/expansion": true,
+    "ramified/2/3/expansion": true,
+    "ramified/3/2/expansion": true,
+    "ramified/3/3/expansion": true,
+    "ramified/4/2/expansion": true,
+    "ramified/4/3/expansion": true,
+    "rank-2 hidden half-turn generators": true,
+    "rank-3 irreducible companion": true,
+    "rank-4 generator orders": true,
+    "symbolic Cayley-Hamilton": true,
+    "symbolic square at increment 2": true,
+    "symbolic square at increment 4": true
+  },
+  "mechanics_pass": true,
+  "notes": [
+    "Every adjacent graded layer is sl_r(F2), by determinant linearization and smooth lifting.",
+    "The specified d-layer quotient has d adjacent layers. For m>d, squaring induces a linear isomorphism from layer m to layer m+d via multiplication by the unit 2/pi^d.",
+    "At m=d the leading square has both linear and quadratic terms."
+  ],
+  "predictions": {
+    "dyadic_center_sizes": {
+      "2": [
+        1,
+        2,
+        4,
+        4,
+        4,
+        4
+      ],
+      "3": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "4": [
+        1,
+        2,
+        4,
+        8,
+        8,
+        8
+      ]
+    },
+    "dyadic_first_square": "I+4(A+det(A)I) mod 8 for trace-zero A mod 2",
+    "dyadic_second_square": "I+8A mod 16",
+    "golden_half_turn": "1+2^(e-1)",
+    "golden_projective_order": "3*2^(e-3)",
+    "odd_center_size": "gcd(r,108)",
+    "ramified_d_layer_size": "2^(d*(r^2-1))",
+    "ramified_single_layer_size": "2^(r^2-1)",
+    "ramified_square": "I+2*pi^m*A+pi^(2m)*A^2 mod pi^(m+d+1)",
+    "ramified_threshold": "d+1"
+  },
+  "residuals": {
+    "binary_lift_wrong_rows": 0,
+    "centers/109/2": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "centers/109/3": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "centers/109/4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "centers/2/2": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "centers/2/3": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "centers/2/4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "golden/3": [
+      0,
+      0,
+      0
+    ],
+    "golden/4": [
+      0,
+      0,
+      0
+    ],
+    "golden/5": [
+      0,
+      0,
+      0
+    ],
+    "golden/6": [
+      0,
+      0,
+      0
+    ],
+    "golden/7": [
+      0,
+      0,
+      0
+    ],
+    "ramified/2/2/threshold": 0,
+    "ramified/2/3/threshold": 0,
+    "ramified/3/2/threshold": 0,
+    "ramified/3/3/threshold": 0,
+    "ramified/4/2/threshold": 0,
+    "ramified/4/3/threshold": 0
+  },
+  "specification_assertions": {
+    "ramified d-layer quotient is a single sl_r(F2)": false
+  }
+}
