@@ -8,7 +8,9 @@ We study five observables motivated by the base-109 and golden-map experiments. 
 
 ## 1. Setup and evidence
 
-A read is a function of an arithmetic state, or a measurement of a quantum state. Its equivalence classes describe what the read erases. These experiments compare five concrete reads on fixed, reproducible inputs. The common motivation is the 109 observer geometry and the golden transfer matrix $C=\begin{pmatrix}2&1\\1&1\end{pmatrix}$. The inputs include complete small-ring enumerations, explicit matrices and torsion-unit orbits, exact character sums, and double-precision state vectors. Each experiment emits a receipt with inputs, predictions, measurements, and residuals. [Earlier 109 geometry](../research/papers/mathematics-of-hidden-information/gaussian-and-golden-observer-geometry109.md) · [Receipt index](receipts/SUMMARY.md)
+A read is a function of an arithmetic state, or a measurement of a quantum state. Its equivalence classes describe what the read erases. These experiments compare five concrete reads on fixed, reproducible inputs. The common motivation is the 109 observer geometry and the golden transfer matrix $C=\begin{pmatrix}2&1\\1&1\end{pmatrix}$. The inputs include complete small-ring enumerations, explicit matrices and torsion-unit orbits, exact character sums, and double-precision state vectors. Each experiment emits a receipt with inputs, predictions, measurements, and residuals. [Receipt index](receipts/SUMMARY.md)
+
+Background reference. *Gaussian and Golden Observer Geometry at 109*.
 
 ## 2. Two-copy quadratic-phase discrimination
 

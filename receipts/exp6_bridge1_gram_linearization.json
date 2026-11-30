@@ -1,0 +1,783 @@
+{
+  "inputs": {
+    "cases": {
+      "hermitian/3/2/2": {
+        "expected_invertible": true,
+        "matrix": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 3,
+        "rank": 2
+      },
+      "hermitian/5/2/2": {
+        "expected_invertible": true,
+        "matrix": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 5,
+        "rank": 2
+      },
+      "singular/5/2/2": {
+        "expected_invertible": false,
+        "matrix": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 5,
+        "rank": 2
+      },
+      "symmetric/3/2/2": {
+        "expected_invertible": true,
+        "matrix": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 3,
+        "rank": 2
+      },
+      "symmetric/3/4/1": {
+        "expected_invertible": true,
+        "matrix": [
+          [
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "n": 4,
+        "q": 3,
+        "rank": 1
+      },
+      "symmetric/3/4/2": {
+        "expected_invertible": true,
+        "matrix": [
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        "n": 4,
+        "q": 3,
+        "rank": 2
+      },
+      "symmetric/5/2/2": {
+        "expected_invertible": true,
+        "matrix": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "n": 2,
+        "q": 5,
+        "rank": 2
+      }
+    },
+    "real_control": {
+      "alpha": 0.4,
+      "n": 2,
+      "q": 5,
+      "rank": 1
+    },
+    "row_batch": 32,
+    "seed": 0,
+    "tolerance": 1e-14
+  },
+  "measured": {
+    "hermitian/3/2/2": {
+      "additive_image_size": 81,
+      "determinant": [
+        1,
+        0
+      ],
+      "determinant_gcd": "1",
+      "determinant_is_unit": true,
+      "exact": {
+        "quadratic_coefficient_checks": 36,
+        "quadratic_mismatches": 0,
+        "trace_cross_basis_checks": 16,
+        "trace_cross_mismatches": 0
+      },
+      "full_dimension": 6561,
+      "graph": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 0,
+        "graph_probability": 0.9999999999999999,
+        "max_entry_residual": 4.152851074869899e-17,
+        "vector_residual": 3.528989537725432e-16,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "graph_label_mismatches": 0,
+      "identical_copy_control": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 3888,
+        "graph_probability": 0.012345679012345677,
+        "max_entry_residual": 0.09876543209876544,
+        "vector_residual": 1.333333333333333,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "recovery": {
+        "attempts": 1,
+        "exact_kernel_residual": 0,
+        "exact_matrix_residual": 0,
+        "input_indices": [
+          68,
+          51
+        ],
+        "kernel_labels": [
+          0
+        ],
+        "kernel_size": 1,
+        "output_indices": [
+          20,
+          28
+        ],
+        "reconstructed_ring_matrix": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "hermitian/5/2/2": {
+      "additive_image_size": 625,
+      "determinant": [
+        4,
+        0
+      ],
+      "determinant_gcd": "1",
+      "determinant_is_unit": true,
+      "exact": {
+        "quadratic_coefficient_checks": 36,
+        "quadratic_mismatches": 0,
+        "trace_cross_basis_checks": 16,
+        "trace_cross_mismatches": 0
+      },
+      "full_dimension": 390625,
+      "graph": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 0,
+        "graph_probability": 1.0,
+        "max_entry_residual": 7.920989419605755e-18,
+        "vector_residual": 2.474011955390425e-16,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "graph_label_mismatches": 0,
+      "identical_copy_control": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 300000,
+        "graph_probability": 0.0016000000000000005,
+        "max_entry_residual": 0.038400000000000004,
+        "vector_residual": 1.3856406460551016,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "recovery": {
+        "attempts": 1,
+        "exact_kernel_residual": 0,
+        "exact_matrix_residual": 0,
+        "input_indices": [
+          530,
+          398
+        ],
+        "kernel_labels": [
+          0
+        ],
+        "kernel_size": 1,
+        "output_indices": [
+          592,
+          301
+        ],
+        "reconstructed_ring_matrix": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "real_control": {
+      "conditional_entropy_bits": 2.958112189265611,
+      "exact_trace_phase_mismatches": 0,
+      "graph_probability": 0.08903886231295814,
+      "max_entry_residual": 0.29698062561019334,
+      "vector_residual": 1.4126030479313603,
+      "weighted_max_conditional_probability": 0.36876025053335837
+    },
+    "singular/5/2/2": {
+      "additive_image_size": 25,
+      "determinant": [
+        0,
+        0
+      ],
+      "determinant_gcd": "X**2 + 1",
+      "determinant_is_unit": false,
+      "exact": {
+        "quadratic_coefficient_checks": 36,
+        "quadratic_mismatches": 0,
+        "trace_cross_basis_checks": 0,
+        "trace_cross_mismatches": 0
+      },
+      "full_dimension": 390625,
+      "graph": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 0,
+        "graph_probability": 1.0,
+        "max_entry_residual": 7.512636017307492e-18,
+        "vector_residual": 2.467830080364037e-16,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "graph_label_mismatches": 0,
+      "recovery": {
+        "attempts": 1,
+        "exact_kernel_residual": 0,
+        "exact_matrix_residual": 0,
+        "input_indices": [
+          530,
+          398
+        ],
+        "kernel_labels": [
+          0,
+          7,
+          14,
+          16,
+          23,
+          201,
+          208,
+          210,
+          217,
+          224,
+          277,
+          284,
+          286,
+          293,
+          295,
+          478,
+          480,
+          487,
+          494,
+          496,
+          554,
+          556,
+          563,
+          565,
+          572
+        ],
+        "kernel_size": 25,
+        "output_indices": [
+          175,
+          383
+        ],
+        "reconstructed_ring_matrix": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      }
+    },
+    "symmetric/3/2/2": {
+      "additive_image_size": 81,
+      "determinant": [
+        1,
+        0
+      ],
+      "determinant_gcd": "1",
+      "determinant_is_unit": true,
+      "exact": {
+        "quadratic_coefficient_checks": 36,
+        "quadratic_mismatches": 0,
+        "trace_cross_basis_checks": 0,
+        "trace_cross_mismatches": 0
+      },
+      "full_dimension": 6561,
+      "graph": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 0,
+        "graph_probability": 0.9999999999999998,
+        "max_entry_residual": 4.152851074869899e-17,
+        "vector_residual": 3.528989537725432e-16,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "graph_label_mismatches": 0,
+      "recovery": {
+        "attempts": 1,
+        "exact_kernel_residual": 0,
+        "exact_matrix_residual": 0,
+        "input_indices": [
+          68,
+          51
+        ],
+        "kernel_labels": [
+          0
+        ],
+        "kernel_size": 1,
+        "output_indices": [
+          26,
+          40
+        ],
+        "reconstructed_ring_matrix": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "symmetric/3/4/1": {
+      "additive_image_size": 81,
+      "determinant": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "determinant_gcd": "1",
+      "determinant_is_unit": true,
+      "exact": {
+        "quadratic_coefficient_checks": 36,
+        "quadratic_mismatches": 0,
+        "trace_cross_basis_checks": 0,
+        "trace_cross_mismatches": 0
+      },
+      "full_dimension": 6561,
+      "graph": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 0,
+        "graph_probability": 0.9999999999999998,
+        "max_entry_residual": 4.152851074869899e-17,
+        "vector_residual": 3.528989537725432e-16,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "graph_label_mismatches": 0,
+      "recovery": {
+        "attempts": 1,
+        "exact_kernel_residual": 0,
+        "exact_matrix_residual": 0,
+        "input_indices": [
+          68
+        ],
+        "kernel_labels": [
+          0
+        ],
+        "kernel_size": 1,
+        "output_indices": [
+          49
+        ],
+        "reconstructed_ring_matrix": [
+          [
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "symmetric/3/4/2": {
+      "additive_image_size": 6561,
+      "determinant": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "determinant_gcd": "1",
+      "determinant_is_unit": true,
+      "exact": {
+        "quadratic_coefficient_checks": 136,
+        "quadratic_mismatches": 0,
+        "trace_cross_basis_checks": 0,
+        "trace_cross_mismatches": 0
+      },
+      "full_dimension": 43046721,
+      "graph": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 0,
+        "graph_probability": 0.9999999999999974,
+        "max_entry_residual": 5.139503348886167e-18,
+        "vector_residual": 4.2952578772105857e-16,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "graph_label_mismatches": 0,
+      "recovery": {
+        "attempts": 1,
+        "exact_kernel_residual": 0,
+        "exact_matrix_residual": 0,
+        "input_indices": [
+          5580,
+          4179
+        ],
+        "kernel_labels": [
+          0
+        ],
+        "kernel_size": 1,
+        "output_indices": [
+          4545,
+          2515
+        ],
+        "reconstructed_ring_matrix": [
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "symmetric/5/2/2": {
+      "additive_image_size": 625,
+      "determinant": [
+        0,
+        2
+      ],
+      "determinant_gcd": "1",
+      "determinant_is_unit": true,
+      "exact": {
+        "quadratic_coefficient_checks": 36,
+        "quadratic_mismatches": 0,
+        "trace_cross_basis_checks": 0,
+        "trace_cross_mismatches": 0
+      },
+      "full_dimension": 390625,
+      "graph": {
+        "conditional_entropy_bits": 0.0,
+        "exact_trace_phase_mismatches": 0,
+        "graph_probability": 1.0,
+        "max_entry_residual": 7.920989419605755e-18,
+        "vector_residual": 2.4740125868792474e-16,
+        "weighted_max_conditional_probability": 0.0
+      },
+      "graph_label_mismatches": 0,
+      "recovery": {
+        "attempts": 1,
+        "exact_kernel_residual": 0,
+        "exact_matrix_residual": 0,
+        "input_indices": [
+          530,
+          398
+        ],
+        "kernel_labels": [
+          0
+        ],
+        "kernel_size": 1,
+        "output_indices": [
+          95,
+          166
+        ],
+        "reconstructed_ring_matrix": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "mechanics_checks": {
+    "finite arithmetic and graph replay/hermitian/3/2/2": true,
+    "finite arithmetic and graph replay/hermitian/5/2/2": true,
+    "finite arithmetic and graph replay/singular/5/2/2": true,
+    "finite arithmetic and graph replay/symmetric/3/2/2": true,
+    "finite arithmetic and graph replay/symmetric/3/4/1": true,
+    "finite arithmetic and graph replay/symmetric/3/4/2": true,
+    "finite arithmetic and graph replay/symmetric/5/2/2": true,
+    "real control records finite amplitudes": true
+  },
+  "mechanics_pass": true,
+  "notes": [
+    "Bounded coefficient arrays use exact integers before roots of unity are introduced. Testing basis vectors and their pair sums determines every coefficient of the quadratic identity.",
+    "Each row of the two-copy state is simulated in full, using contiguous batches. Module bases are accepted only when their coefficient expansion is invertible.",
+    "This experiment recovers the modular phase matrix under the supplied phase-state model. The real control uses a finite Gaussian-like envelope."
+  ],
+  "predictions": {
+    "hermitian": "conjugate-pair trace quadrature gives the graph",
+    "single_copy": "uniform on the additive image of Q",
+    "two_copy": "graph of Q, including when singular"
+  },
+  "residuals": {
+    "hermitian/3/2/2": {
+      "exact_gram": 0,
+      "exact_kernel": 0,
+      "single_copy_probability": 1.5612511283791264e-17,
+      "two_copy_vector": 3.528989537725432e-16
+    },
+    "hermitian/5/2/2": {
+      "exact_gram": 0,
+      "exact_kernel": 0,
+      "single_copy_probability": 2.8189256484623115e-18,
+      "two_copy_vector": 2.474011955390425e-16
+    },
+    "real_control": {
+      "identity_graph_residual": 1.4126030479313603
+    },
+    "singular/5/2/2": {
+      "exact_gram": 0,
+      "exact_kernel": 0,
+      "single_copy_probability": 2.0816681711721685e-17,
+      "two_copy_vector": 2.467830080364037e-16
+    },
+    "symmetric/3/2/2": {
+      "exact_gram": 0,
+      "exact_kernel": 0,
+      "single_copy_probability": 1.5612511283791264e-17,
+      "two_copy_vector": 3.528989537725432e-16
+    },
+    "symmetric/3/4/1": {
+      "exact_gram": 0,
+      "exact_kernel": 0,
+      "single_copy_probability": 1.3877787807814457e-17,
+      "two_copy_vector": 3.528989537725432e-16
+    },
+    "symmetric/3/4/2": {
+      "exact_gram": 0,
+      "exact_kernel": 0,
+      "single_copy_probability": 2.2497195079074217e-18,
+      "two_copy_vector": 4.2952578772105857e-16
+    },
+    "symmetric/5/2/2": {
+      "exact_gram": 0,
+      "exact_kernel": 0,
+      "single_copy_probability": 2.168404344971009e-18,
+      "two_copy_vector": 2.4740125868792474e-16
+    }
+  },
+  "specification_assertions": {
+    "identical Hermitian copies fail to give the graph/hermitian/3/2/2": true,
+    "identical Hermitian copies fail to give the graph/hermitian/5/2/2": true,
+    "image and exact Gram and kernel recovery/hermitian/3/2/2": true,
+    "image and exact Gram and kernel recovery/hermitian/5/2/2": true,
+    "image and exact Gram and kernel recovery/singular/5/2/2": true,
+    "image and exact Gram and kernel recovery/symmetric/3/2/2": true,
+    "image and exact Gram and kernel recovery/symmetric/3/4/1": true,
+    "image and exact Gram and kernel recovery/symmetric/3/4/2": true,
+    "image and exact Gram and kernel recovery/symmetric/5/2/2": true,
+    "real Gaussian-like amplitudes retain conditional spread": true
+  }
+}

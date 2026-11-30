@@ -8,9 +8,12 @@ import exp2_slr_congruence_tower as exp2
 import exp3_dyadic_descent as exp3
 import exp4_iwasawa_obstruction as exp4
 import exp5_relative_overlap as exp5
+import exp6_bridge1_gram_linearization as exp6
+import exp7_bridge2_cdw_obstructions as exp7
+import exp8_bridge3_qpe_lag_acquisition as exp8
 from common import RECEIPTS, result, write_receipt
 
-EXPERIMENTS = (exp1, exp2, exp3, exp4, exp5)
+EXPERIMENTS = (exp1, exp2, exp3, exp4, exp5, exp6, exp7, exp8)
 
 
 def table(headers, rows):
@@ -157,8 +160,82 @@ def overlap_summary(receipt):
     ]
 
 
+def gram_bridge_summary(receipt):
+    measured, residuals = receipt["measured"], receipt["residuals"]
+    rows = [(name, f"{row['full_dimension']:,}", row["additive_image_size"],
+             row["recovery"]["kernel_size"], f"{residuals[name]['single_copy_probability']:.3g}",
+             f"{residuals[name]['two_copy_vector']:.3g}", residuals[name]["exact_gram"])
+            for name,row in measured.items() if name!="real_control"]
+    negative = measured["real_control"]
+    hermitian_controls = [(name, f"{row['identical_copy_control']['vector_residual']:.6g}")
+                          for name,row in measured.items() if "identical_copy_control" in row]
+    return [
+        "## 6. Gram phase-state linearization",
+        table(["Case (type/q/n/r)", "Two-copy dimension", "Image size", "Kernel size",
+               "Single-copy probability residual", "Graph vector residual", "Exact matrix residual"],rows),
+        "The two-copy simulation covers every coordinate in each case. It processes batches of fixed-output first-register rows.",
+        table(["Hermitian control", "Identical-copy distance from target graph"],hermitian_controls),
+        f"The real-amplitude control retains {negative['conditional_entropy_bits']:.6f} bits of conditional entropy, "
+        f"with a weighted mean largest conditional probability of {negative['weighted_max_conditional_probability']:.6f}.",
+        "The measured graph recovers modular phase-form coefficients. An application to lattice isomorphism requires an input reduction and its own resource analysis.",
+    ]
+
+
+def stickelberger_bridge_summary(receipt):
+    measured = receipt["measured"]
+    rows = [(m, len(r["minus_basis_representatives"]),r["index"],r["index_valuation"],
+             seq(d for d in r["smith_diagonal"] if d>1) or "trivial",
+             r["shortest_reduced_basis_vector_squared"],f"{r['hermite_ratio']:.6f}")
+            for m,r in measured["minus_lattices"].items()]
+    fibers = [(r,seq(measured["projective_fibers"][f"{r}/{e}"]["distinct_lifts"] for e in (2,3,4,5)),
+               seq(len(measured["projective_fibers"][f"{r}/{e}"]["gram_preserving_center_scalars"]) for e in (2,3,4,5)))
+              for r in (2,3,4)]
+    return [
+        "## 7. Stickelberger indices and scalar lift fibers",
+        table(["Conductor","Minus rank","Index","Tower-prime valuation","Nontrivial Smith factors",
+               "Shortest LLL basis vector squared","Hermite ratio"],rows),
+        table(["Rank","Projective fiber sizes, e=2…5","Gram-preserving central scalars, e=2…5"],fibers),
+        "Every rank-two projective point was checked against the explicit scalar lifts. The rank-three center is trivial, "
+        "and an explicit noncentral orthogonal multiplier still gives a Gram collision.",
+        "The coefficient-lattice index benchmarks the class-relation algebra used in CDW. CDW uses short relations "
+        "to obtain a close principal multiple. CDPR uses the log-unit lattice for generator shortening. "
+        "PHS studies approximate Ideal-SVP with field-dependent preprocessing. The measured determinant and basis norms "
+        "give no estimate of the log-unit covering radius, approximation factor, or pipeline cost. "
+        "[CDW](https://ir.cwi.nl/pub/25520/885.pdf) · "
+        "[CDPR](https://web.eecs.umich.edu/~cpeikert/pubs/logunit.pdf) · [PHS](https://eprint.iacr.org/2019/215)",
+    ]
+
+
+def lag_bridge_summary(receipt):
+    measured = receipt["measured"]
+    rows = [(N,r["matrix_order"],seq(sorted({w["gcd"] for h in r["factor_hits"] for w in h["witnesses"]})),
+             f"{r['peak_mass']:.6f}",f"{r['factor_revealing_pair_mass']:.6f}",
+             f"{r['order_consistent_pair_mass']:.6f}",f"{r['nearest_only_pair_mass']:.6f}",
+             f"{r['conditional_factor_pair_mass']:.6f}",r["classical_random_lag_probability"])
+            for N,r in measured.items()]
+    controls = [(N,f"{receipt['residuals'][N]['unread_dephasing']:.3g}",
+                 f"{r['probability_amplitude_spectrum_raw_mass']:.6f}",f"{r['probability_amplitude_dc']:.6f}")
+                for N,r in measured.items()]
+    return [
+        "## 8. Metaplectic history peak differences",
+        table(["N","Exact matrix order","Recovered factors","Top-20 mass","Factor pair mass",
+               "Order-consistent pair mass","Nearest-only pair mass","Pair success given both in top 20","Random-lag hit rate"],rows),
+        "The acquisition function uses only the spectrum and N. It tries the nearest bounded denominator and continued-fraction "
+        "convergents, plus quotients by the fixed trial primes 2, 3, 5, 7, and 11 when they divide a denominator. "
+        "The verified gcd certifies each factor. "
+        "The pair mass is unconditional for two independent spectral draws. Testing several denominator candidates per pair "
+        "and testing a single random classical lag have different costs.",
+        table(["N","Unread position dephasing max error","Probability-amplitude surrogate raw mass",
+               "Normalized surrogate DC probability"],controls),
+        "A trace-preserving channel on the unread position register leaves the tick statistics invariant. The FFT of "
+        "position probabilities produces the distinct surrogate reported here. Sequential propagation and the finite peak search "
+        "establish witness recovery on these fixtures. They measure no quantum circuit complexity or asymptotic success rate.",
+    ]
+
+
 def write_summary(receipts):
-    sections = [phase_summary,tower_summary,descent_summary,iwasawa_summary,overlap_summary]
+    sections = [phase_summary,tower_summary,descent_summary,iwasawa_summary,overlap_summary,
+                gram_bridge_summary,stickelberger_bridge_summary,lag_bridge_summary]
     blocks = ["# Cyclotomic Observer-Geometry and Iwasawa-Obstruction Suite"]
     statuses, failures, assertions = [], [], []
     for module,formatter in zip(EXPERIMENTS,sections):
@@ -173,6 +250,8 @@ def write_summary(receipts):
         if "exception" not in receipt:
             blocks.extend(formatter(receipt))
     blocks[1:1] = [
+        "## Bridge results at a glance",
+        *bridge_highlights(receipts),
         table(["Receipt", "Mechanics", "Failed specification checks"],statuses),
         "The [original specification results](original-specification/SUMMARY.md) preserve the first run and its three discrepancies.",
         "## Specification checks",
@@ -183,6 +262,39 @@ def write_summary(receipts):
     temporary = path.with_suffix(".md.tmp")
     temporary.write_text("\n\n".join(blocks)+"\n",encoding="utf-8")
     temporary.replace(path)
+
+
+def bridge_highlights(receipts):
+    gram, stickelberger, lag = (receipts[module.NAME] for module in (exp6,exp7,exp8))
+    lines = []
+    if "exception" not in gram:
+        cases = [row for key,row in gram["measured"].items() if key!="real_control"]
+        largest = max(row["full_dimension"] for row in cases)
+        worst = max(row["graph"]["vector_residual"] for row in cases)
+        recovered = sum(row["recovery"]["exact_matrix_residual"]==0
+                        and row["recovery"]["exact_kernel_residual"]==0 for row in cases)
+        lines.append(
+            f"**Gram readout.** Exact modular matrix and kernel recovery in {recovered} of {len(cases)} fixtures. "
+            f"The largest replay used {largest:,} coordinates. The maximum graph residual was {worst:.3g}. "
+            "The input is a supplied quadratic-phase state."
+        )
+    if "exception" not in stickelberger:
+        index = stickelberger["measured"]["minus_lattices"]
+        lines.append(
+            f"**Stickelberger obstruction.** The minus index is {index[64]['index']} at conductor 64 and "
+            f"{index[37]['index']} at conductor 37. These are exact class-relation indices in the group-ring "
+            "coefficient lattice. Rank three removes the central projective ambiguity and retains a noncentral Gram collision."
+        )
+    if "exception" not in lag:
+        measured = lag["measured"]
+        masses = seq(f"{row['factor_revealing_pair_mass']:.2%}" for row in measured.values())
+        error = max(row["unread_dephasing"] for row in lag["residuals"].values())
+        lines.append(
+            f"**Lag acquisition.** Factor-revealing masses for two independent spectral draws were {masses} "
+            f"at moduli {seq(measured)}, respectively. The finite replay measures spectral witness recovery. "
+            f"Unread position dephasing changed the tick spectrum by at most {error:.3g}."
+        )
+    return lines
 
 
 def main():

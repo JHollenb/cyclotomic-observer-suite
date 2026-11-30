@@ -1,5 +1,13 @@
 # Cyclotomic Observer-Geometry and Iwasawa-Obstruction Suite
 
+## Bridge results at a glance
+
+**Gram readout.** Exact modular matrix and kernel recovery in 7 of 7 fixtures. The largest replay used 43,046,721 coordinates. The maximum graph residual was 4.3e-16. The input is a supplied quadratic-phase state.
+
+**Stickelberger obstruction.** The minus index is 17 at conductor 64 and 37 at conductor 37. These are exact class-relation indices in the group-ring coefficient lattice. Rank three removes the central projective ambiguity and retains a noncentral Gram collision.
+
+**Lag acquisition.** Factor-revealing masses for two independent spectral draws were 11.47%, 14.47%, 8.60% at moduli 403, 493, 697, respectively. The finite replay measures spectral witness recovery. Unread position dephasing changed the tick spectrum by at most 5.2e-17.
+
 | Receipt | Mechanics | Failed specification checks |
 | --- | --- | --- |
 | [exp1_two_copy_phase](exp1_two_copy_phase.json) | PASS | 0 |
@@ -7,6 +15,9 @@
 | [exp3_dyadic_descent](exp3_dyadic_descent.json) | PASS | 0 |
 | [exp4_iwasawa_obstruction](exp4_iwasawa_obstruction.json) | PASS | 0 |
 | [exp5_relative_overlap](exp5_relative_overlap.json) | PASS | 0 |
+| [exp6_bridge1_gram_linearization](exp6_bridge1_gram_linearization.json) | PASS | 0 |
+| [exp7_bridge2_cdw_obstructions](exp7_bridge2_cdw_obstructions.json) | PASS | 0 |
+| [exp8_bridge3_qpe_lag_acquisition](exp8_bridge3_qpe_lag_acquisition.json) | PASS | 0 |
 
 The [original specification results](original-specification/SUMMARY.md) preserve the first run and its three discrepancies.
 
@@ -19,6 +30,45 @@ The [original specification results](original-specification/SUMMARY.md) preserve
 | disc(X^p-X-1) equals (-1)^(p(p-1)/2) times (p^p-(p-1)^(p-1)) | PASS |
 | all requested Frobenius witnesses found for every degree | PASS |
 | full conductor-108 Stickelberger element has a unique zero character | PASS |
+| image and exact Gram and kernel recovery/symmetric/5/2/2 | PASS |
+| image and exact Gram and kernel recovery/singular/5/2/2 | PASS |
+| image and exact Gram and kernel recovery/symmetric/3/4/1 | PASS |
+| image and exact Gram and kernel recovery/symmetric/3/4/2 | PASS |
+| image and exact Gram and kernel recovery/symmetric/3/2/2 | PASS |
+| identical Hermitian copies fail to give the graph/hermitian/3/2/2 | PASS |
+| image and exact Gram and kernel recovery/hermitian/3/2/2 | PASS |
+| identical Hermitian copies fail to give the graph/hermitian/5/2/2 | PASS |
+| image and exact Gram and kernel recovery/hermitian/5/2/2 | PASS |
+| real Gaussian-like amplitudes retain conditional spread | PASS |
+| Iwasawa index/8 | PASS |
+| Iwasawa index/16 | PASS |
+| Iwasawa index/32 | PASS |
+| Iwasawa index/64 | PASS |
+| Iwasawa index/7 | PASS |
+| Iwasawa index/11 | PASS |
+| Iwasawa index/23 | PASS |
+| Iwasawa index/37 | PASS |
+| fiber and scalar Gram invariance/2/2 | PASS |
+| fiber and scalar Gram invariance/3/2 | PASS |
+| fiber and scalar Gram invariance/4/2 | PASS |
+| fiber and scalar Gram invariance/2/3 | PASS |
+| fiber and scalar Gram invariance/3/3 | PASS |
+| fiber and scalar Gram invariance/4/3 | PASS |
+| fiber and scalar Gram invariance/2/4 | PASS |
+| fiber and scalar Gram invariance/3/4 | PASS |
+| fiber and scalar Gram invariance/4/4 | PASS |
+| fiber and scalar Gram invariance/2/5 | PASS |
+| fiber and scalar Gram invariance/3/5 | PASS |
+| fiber and scalar Gram invariance/4/5 | PASS |
+| proper gcd from peak differences/403 | PASS |
+| unread position dephasing leaves tick spectrum invariant/403 | PASS |
+| probability-amplitude surrogate peaks at DC/403 | PASS |
+| proper gcd from peak differences/493 | PASS |
+| unread position dephasing leaves tick spectrum invariant/493 | PASS |
+| probability-amplitude surrogate peaks at DC/493 | PASS |
+| proper gcd from peak differences/697 | PASS |
+| unread position dephasing leaves tick spectrum invariant/697 | PASS |
+| probability-amplitude surrogate peaks at DC/697 | PASS |
 
 All recorded checks passed.
 
@@ -177,3 +227,67 @@ The exact odd-degree discriminant is (−1)^(p(p−1)/2) · (p^p − (p−1)^(p�
 | 697 | (2, 11) | 17 | 1/41 | 0.024390243902439147 | 1.21e-16 | 1.58e-17 |
 
 At N=403 the dephased Hilbert–Schmidt overlap is `0.0024813895781637674` (exactly 1/403). The trace distance is `7.95e-16` (exactly 0).
+
+## 6. Gram phase-state linearization
+
+| Case (type/q/n/r) | Two-copy dimension | Image size | Kernel size | Single-copy probability residual | Graph vector residual | Exact matrix residual |
+| --- | --- | --- | --- | --- | --- | --- |
+| symmetric/5/2/2 | 390,625 | 625 | 1 | 2.17e-18 | 2.47e-16 | 0 |
+| singular/5/2/2 | 390,625 | 25 | 25 | 2.08e-17 | 2.47e-16 | 0 |
+| symmetric/3/4/1 | 6,561 | 81 | 1 | 1.39e-17 | 3.53e-16 | 0 |
+| symmetric/3/4/2 | 43,046,721 | 6561 | 1 | 2.25e-18 | 4.3e-16 | 0 |
+| symmetric/3/2/2 | 6,561 | 81 | 1 | 1.56e-17 | 3.53e-16 | 0 |
+| hermitian/3/2/2 | 6,561 | 81 | 1 | 1.56e-17 | 3.53e-16 | 0 |
+| hermitian/5/2/2 | 390,625 | 625 | 1 | 2.82e-18 | 2.47e-16 | 0 |
+
+The two-copy simulation covers every coordinate in each case. It processes batches of fixed-output first-register rows.
+
+| Hermitian control | Identical-copy distance from target graph |
+| --- | --- |
+| hermitian/3/2/2 | 1.33333 |
+| hermitian/5/2/2 | 1.38564 |
+
+The real-amplitude control retains 2.958112 bits of conditional entropy, with a weighted mean largest conditional probability of 0.368760.
+
+The measured graph recovers modular phase-form coefficients. An application to lattice isomorphism requires an input reduction and its own resource analysis.
+
+## 7. Stickelberger indices and scalar lift fibers
+
+| Conductor | Minus rank | Index | Tower-prime valuation | Nontrivial Smith factors | Shortest LLL basis vector squared | Hermite ratio |
+| --- | --- | --- | --- | --- | --- | --- |
+| 8 | 2 | 1 | 0 | trivial | 1 | 1.000000 |
+| 16 | 4 | 1 | 0 | trivial | 1 | 1.000000 |
+| 32 | 8 | 1 | 0 | trivial | 1 | 1.000000 |
+| 64 | 16 | 17 | 0 | 17 | 2 | 1.184710 |
+| 7 | 3 | 1 | 0 | trivial | 1 | 1.000000 |
+| 11 | 5 | 1 | 0 | trivial | 1 | 1.000000 |
+| 23 | 11 | 3 | 0 | 3 | 2 | 1.279795 |
+| 37 | 18 | 37 | 1 | 37 | 3 | 1.417223 |
+
+| Rank | Projective fiber sizes, e=2…5 | Gram-preserving central scalars, e=2…5 |
+| --- | --- | --- |
+| 2 | 2, 4, 4, 4 | 2, 4, 4, 4 |
+| 3 | 1, 1, 1, 1 | 1, 1, 1, 1 |
+| 4 | 2, 4, 8, 8 | 2, 4, 4, 4 |
+
+Every rank-two projective point was checked against the explicit scalar lifts. The rank-three center is trivial, and an explicit noncentral orthogonal multiplier still gives a Gram collision.
+
+The coefficient-lattice index benchmarks the class-relation algebra used in CDW. CDW uses short relations to obtain a close principal multiple. CDPR uses the log-unit lattice for generator shortening. PHS studies approximate Ideal-SVP with field-dependent preprocessing. The measured determinant and basis norms give no estimate of the log-unit covering radius, approximation factor, or pipeline cost. [CDW](https://ir.cwi.nl/pub/25520/885.pdf) · [CDPR](https://web.eecs.umich.edu/~cpeikert/pubs/logunit.pdf) · [PHS](https://eprint.iacr.org/2019/215)
+
+## 8. Metaplectic history peak differences
+
+| N | Exact matrix order | Recovered factors | Top-20 mass | Factor pair mass | Order-consistent pair mass | Nearest-only pair mass | Pair success given both in top 20 | Random-lag hit rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 403 | 210 | 13, 31 | 0.419996 | 0.114669 | 0.109152 | 0.032604 | 0.650063 | 4/21 |
+| 493 | 126 | 17, 29 | 0.483374 | 0.144700 | 0.138855 | 0.038941 | 0.619299 | 2/9 |
+| 697 | 180 | 17, 41 | 0.403139 | 0.086050 | 0.071667 | 0.005515 | 0.529467 | 17/90 |
+
+The acquisition function uses only the spectrum and N. It tries the nearest bounded denominator and continued-fraction convergents, plus quotients by the fixed trial primes 2, 3, 5, 7, and 11 when they divide a denominator. The verified gcd certifies each factor. The pair mass is unconditional for two independent spectral draws. Testing several denominator candidates per pair and testing a single random classical lag have different costs.
+
+| N | Unread position dephasing max error | Probability-amplitude surrogate raw mass | Normalized surrogate DC probability |
+| --- | --- | --- | --- |
+| 403 | 2.08e-17 | 0.020496 | 0.171656 |
+| 493 | 4.16e-17 | 0.028881 | 0.133359 |
+| 697 | 5.2e-17 | 0.020523 | 0.118206 |
+
+A trace-preserving channel on the unread position register leaves the tick statistics invariant. The FFT of position probabilities produces the distinct surrogate reported here. Sequential propagation and the finite peak search establish witness recovery on these fixtures. They measure no quantum circuit complexity or asymptotic success rate.
