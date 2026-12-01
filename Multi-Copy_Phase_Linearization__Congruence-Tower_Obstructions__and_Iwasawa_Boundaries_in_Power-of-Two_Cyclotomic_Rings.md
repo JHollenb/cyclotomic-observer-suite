@@ -4,7 +4,7 @@ author: "Jacob Hollenbeck"
 type: research-paper
 status: complete
 date: 2026-11-30
-tags: [cyclotomic-rings, quantum-information, iwasawa-theory, post-quantum-cryptography, observer-geometry, congruence-towers]
+tags: [cyclotomic-rings, quantum-information, iwasawa-theory, post-quantum-cryptography, observer-geometry, congruence-towers, lattice-cryptography]
 ---
 
 # Multi-Copy Phase Linearization, Congruence-Tower Obstructions, and Iwasawa Boundaries in Power-of-Two Cyclotomic Rings
@@ -16,7 +16,7 @@ tags: [cyclotomic-rings, quantum-information, iwasawa-theory, post-quantum-crypt
 
 Power-of-two cyclotomic rings $R_k = \mathbb{Z}[\zeta_{2^k}]$ and their finite quotients $R_q = \mathbb{Z}_q[X]/(X^n+1)$ ($n = 2^k$) underpin standardized post-quantum lattice cryptography, including ML-KEM, ML-DSA, and Falcon. We analyze these rings through an observer-geometry framework: identifying which algebraic symmetries collapse single-copy quantum or modular readouts, and characterizing the exact companion measurements and arithmetic obstructions that govern recovery.
 
-First, we prove that for quadratic-phase clock ensembles over $R_q$, single-copy optimal discrimination collapses exponentially as $2^{-m}$ across $m$ Chinese Remainder Theorem (CRT) slots, whereas the native fourth root of unity $\zeta_4 = X^{n/2}$ constructs an invertible two-copy linearization $(u,v) \mapsto (u+\zeta_4 v, u-\zeta_4 v)$ that lifts optimal recovery above $0.992$ on Falcon-512 and above $0.99999$ on ML-KEM and ML-DSA. Second, we establish a rank-parity split in the dyadic congruence tower $\mathrm{SL}_r(\mathbb{Z}/2^e\mathbb{Z})$: rank $2$ exhibits center expansion to $C_2 \times C_2$ ($e \ge 3$) and a hidden central half-turn $(1+2^{e-1})I$, whereas rank $3$ has trivial center at every depth; over the ramified ring $R_k$, uniform additive lifting begins at threshold $m_0(k) = 2^{k-1}+1$ with squaring inducing an isomorphism between single adjacent graded layers. Third, we prove that single-offset displaced relative-norm reads down $K_k/K_{k-1}$ vanish identically on the $\tau_k$-odd fiber, while a two-offset quadrature pair $(h, Xh)$ recovers signed scalars and invertible rank-$r$ Gram matrices exactly; on split norm-$q^2$ shells, adding one Galois-conjugate embedding beats increasing $q$-adic precision. Fourth, we contrast the trivial $2$-primary Iwasawa invariants ($\lambda_2 = \mu_2 = 0$) of power-of-two towers against irregular prime conductors ($37, 59, 67$), conductor $108$, and non-Galois NTRU Prime trinomials $X^p - X - 1$ ($\operatorname{Gal} \cong S_p$). Finally, we show that relative-return SWAP-test overlaps on split cyclotomic ideal quotients expose prime ideal factors from states whose single-copy position marginals are completely uniform. All five theorems are backed by an executable verification suite passing all 154 mechanics checks and all 5 specification assertions with exit status zero.
+First, we prove that for quadratic-phase clock ensembles over $R_q$, single-copy optimal discrimination collapses exponentially as $2^{-m}$ across $m$ Chinese Remainder Theorem (CRT) slots, whereas the native fourth root of unity $\zeta_4 = X^{n/2}$ constructs an invertible two-copy linearization $(u,v) \mapsto (u+\zeta_4 v, u-\zeta_4 v)$ that lifts optimal recovery above $0.992$ on Falcon-512 and above $0.99999$ on ML-KEM and ML-DSA. Lifting this construction to rank-$r$ modular Gram phase states $|\Psi_Q\rangle$ turns a completely uniform single-copy QFT readout into an exact linear graph state $|a\rangle|Qa\rangle$ (verified to residual $4.30 \times 10^{-16}$ on a $43{,}046{,}721$-coordinate state), with exact conjugate-pair extension to Hermitian $Q = Q^\dagger$ and a sharp negative control on real-amplitude Gaussian states (retaining $2.96$ bits of conditional entropy). Second, we establish a rank-parity split in the dyadic congruence tower $\mathrm{SL}_r(\mathbb{Z}/2^e\mathbb{Z})$: rank $2$ exhibits center expansion to $C_2 \times C_2$ ($e \ge 3$) and a hidden central half-turn $(1+2^{e-1})I$, whereas rank $3$ has trivial central/projective scalar fiber at every depth (while still admitting noncentral orthogonal Gram-preserving multipliers); over the ramified ring $R_k$, uniform additive lifting begins at threshold $m_0(k) = 2^{k-1}+1$ with squaring inducing an isomorphism between single adjacent graded layers. Third, we prove that single-offset displaced relative-norm reads down $K_k/K_{k-1}$ vanish identically on the $\tau_k$-odd fiber, while a two-offset quadrature pair $(h, Xh)$ recovers signed scalars and invertible rank-$r$ Gram matrices exactly; on split norm-$q^2$ shells, adding one Galois-conjugate embedding beats increasing $q$-adic precision. Fourth, we compute exact Stickelberger class-relation lattice indices $[\mathbb{Z}[G]^- : \mathcal{S}^-] = h^-(m)$ ($1, 1, 1, 17$ at $m=8,16,32,64$ vs.\ $1, 1, 3, 37$ at $m=7,11,23,37$) and contrast power-of-two towers ($\lambda_2 = \mu_2 = 0$) against irregular primes, conductor $108$, and non-Galois NTRU Prime trinomials $X^p - X - 1$ ($\operatorname{Gal} \cong S_p$). Fifth, we show that relative-return SWAP-test overlaps and Maslov-phase-free tick-register QPE peak differences recover prime ideal factors from split cyclotomic ideal quotients whose single-copy position marginals are flat. Finally, we audit our results directly against Anthropic's November 2026 four-paper lattice cryptography release, isolating exact structural overlaps in dyadic congruence lifting and maximal-real subfield towers as well as the real-amplitude boundary separating our two-copy phase linearization from their galactic class-state decoder.
 
 ---
 
@@ -24,17 +24,17 @@ First, we prove that for quadratic-phase clock ensembles over $R_q$, single-copy
 
 An observation is a map from a structured state space to a record. When an algebraic symmetry collapses distinct states into the same observation fiber, recovery depends on whether one refines the precision of the original map or introduces a companion read that breaks the fiber symmetry. Power-of-two cyclotomic rings $R_k = \mathbb{Z}[\zeta_{2^k}]$ sit at a unique intersection of such symmetries: they form a pure tower of quadratic extensions with trivial $2$-primary Iwasawa invariants ($\lambda_2 = \mu_2 = 0$), contain a native fourth root of unity $\zeta_4 = X^{n/2}$ at every level $k \ge 2$, and admit totally ramified dyadic congruence towers controlled by $\varpi_k = 1 - \zeta_{2^k}$.
 
-This paper develops five exact results characterizing what single-copy quantum measurements, non-abelian congruence lifts, dyadic norm descents, and ideal-quotient overlaps can and cannot see over power-of-two cyclotomic rings. We benchmark our formulas on the exact parameter rings of NIST's ML-KEM, ML-DSA, and Falcon-512 standards, and contrast them against three explicit control families: the unramified odd-prime control $p = 109$ (with conductor $108$), irregular prime conductors $p \in \{37, 59, 67\}$ ($\lambda_p^- \ge 1$), and non-Galois NTRU Prime rings $\mathbb{Z}[X]/(X^p - X - 1)$.
+This paper develops exact readout theorems and algebraic obstruction laws across eight self-contained computational experiments over power-of-two cyclotomic rings, benchmarked on the parameter rings of ML-KEM, ML-DSA, and Falcon-512 and contrasted against three control families: the unramified odd-prime control $p = 109$ (with conductor $108$), irregular prime conductors $p \in \{37, 59, 67\}$ ($\lambda_p^- \ge 1$), and non-Galois NTRU Prime rings $\mathbb{Z}[X]/(X^p - X - 1)$.
 
-**Scope and non-claims.** We maintain a strict boundary between proved readout primitives and end-to-end cryptanalysis. This paper does *not* claim a generic break of Module-SVP, Module-LWE, or RSA. Rather, it supplies exact quantum readout laws (multi-copy phase linearization and relative-return overlaps) and an algebraic obstruction calculus (rank-parity centers, ramified lifting thresholds, quadrature norm descent, and Iwasawa/Galois boundaries) that characterize the exact structural leverage and limits of power-of-two cyclotomic arithmetic.
+**Scope and non-claims.** We maintain a strict boundary between proved readout primitives and end-to-end cryptanalysis. This paper does *not* claim a practical break of ML-KEM, ML-DSA, Falcon, or RSA. Rather, it supplies exact quantum readout laws (multi-copy phase linearization for scalar and rank-$r$ Gram phase states, relative-return overlaps, and QPE lag acquisition) and an algebraic obstruction calculus (rank-parity centers, ramified lifting thresholds, quadrature norm descent, Stickelberger lattice indices, and non-Galois boundaries) that diagnose where cyclotomic quantum lattice algorithms gain leverage and where they hit structural walls.
 
 ---
 
-## 2. Two-Copy Quadratic-Phase Linearization over $R_q$
+## 2. Two-Copy Quadratic-Phase Linearization and Rank-$r$ Gram Graph States
 
-Let $n = 2^k \ge 4$ and let $q$ be an odd prime. Consider the power-of-two cyclotomic quotient $R_q = \mathbb{Z}_q[X]/(X^n+1)$. Under the Chinese Remainder Theorem, $X^n+1 \equiv \prod_{s=1}^m f_s(X) \pmod q$ factors into $m$ distinct irreducible polynomials of common degree $d = n/m$, giving a ring isomorphism $R_q \cong \prod_{s=1}^m \mathbb{F}_Q$ where $Q = q^d$. Because $n \ge 4$ is a power of two, the element $\zeta_4 := X^{n/2} \in R_q$ satisfies $\zeta_4^2 = -1$ natively in $R_q$ for every odd prime $q$.
+### 2.1 Scalar Quadratic-Phase Clocks over $R_q$
 
-Fix a unit $\alpha \in R_q^\times$. For an unknown tick $j \in R_q$ drawn uniformly at random, define the quadratic-phase clock state on $\mathcal{H} = \ell^2(R_q)$ by
+Let $n = 2^k \ge 4$ and let $q$ be an odd prime. Consider $R_q = \mathbb{Z}_q[X]/(X^n+1) \cong \prod_{s=1}^m \mathbb{F}_Q$ where $Q = q^{n/m}$, with native fourth root of unity $\zeta_4 := X^{n/2} \in R_q$ ($\zeta_4^2 = -1$). For a fixed unit $\alpha \in R_q^\times$ and uniform tick $j \in R_q$, define on $\mathcal{H} = \ell^2(R_q)$:
 
 $$
 |\psi_j\rangle = \frac{1}{\sqrt{|R_q|}} \sum_{u \in R_q} \chi\bigl(j \cdot \alpha u^2\bigr)\, |u\rangle,
@@ -42,15 +42,11 @@ $$
 \chi(x) := \exp\!\left(\frac{2\pi i}{q}\operatorname{Tr}_{R_q/\mathbb{Z}_q}(x)\right).
 $$
 
-For $c$ independent copies prepared at the same unknown tick $j$, let $w_\ell^{(c)}$ denote the fraction of $c$-tuples $(u_1,\dots,u_c) \in R_q^c$ satisfying $\sum_{t=1}^c \alpha u_t^2 = \ell$. Because the ensemble $\{|\psi_j\rangle^{\otimes c}\}_{j \in R_q}$ is geometrically uniform under the additive abelian group of $R_q$ (via the nondegenerate trace pairing), the square-root measurement (Pretty Good Measurement, PGM) is optimal and achieves success probability
+For $c$ independent copies prepared at the same tick $j$, let $w_\ell^{(c)}$ be the fraction of $c$-tuples with $\sum_{t=1}^c \alpha u_t^2 = \ell$. By geometrically uniform Pretty Good Measurement (PGM) optimality, $P_c(R_q) = |R_q|^{-1}\bigl(\sum_{\ell} \sqrt{w_\ell^{(c)}}\bigr)^2$.
 
-$$
-P_c(R_q) = \frac{1}{|R_q|} \left( \sum_{\ell \in R_q} \sqrt{w_\ell^{(c)}} \right)^2.
-$$
+#### Theorem 2.1 (Two-Copy Quadratic-Phase Linearization)
 
-### Theorem 2.1 (Two-Copy Quadratic-Phase Linearization)
-
-For $R_q = \mathbb{Z}_q[X]/(X^n+1) \cong \prod_{s=1}^m \mathbb{F}_Q$ with odd prime $q$ and $n = 2^k \ge 4$, the optimal coherent discrimination probability factors across CRT slots as $P_c(R_q) = P_c(\mathbb{F}_Q)^m$, where:
+For $R_q = \mathbb{Z}_q[X]/(X^n+1) \cong \prod_{s=1}^m \mathbb{F}_Q$ with odd prime $q$ and $n = 2^k \ge 4$, $P_c(R_q) = P_c(\mathbb{F}_Q)^m$, where:
 
 1. **Single-copy exponential collapse:**
    $$
@@ -58,19 +54,13 @@ For $R_q = \mathbb{Z}_q[X]/(X^n+1) \cong \prod_{s=1}^m \mathbb{F}_Q$ with odd pr
    \qquad
    P_1(R_q) = \bigl(1 + O(Q^{-1})\bigr)^m \, 2^{-m}.
    $$
-2. **Constructive two-copy linearization and even-copy law:** The linear map $(u,v) \mapsto (a,b) = (u + \zeta_4 v,\, u - \zeta_4 v)$ has determinant $-2\zeta_4 \in R_q^\times$ and satisfies $u^2 + v^2 = ab$. Consequently, for every even copy count $c = 2r \ge 2$,
+2. **Constructive two-copy linearization and even-copy law:** The bijection $(u,v) \mapsto (a,b) = (u + \zeta_4 v,\, u - \zeta_4 v)$ has determinant $-2\zeta_4 \in R_q^\times$ and satisfies $u^2 + v^2 = ab$. For every even $c = 2r \ge 2$,
    $$
-   P_{2r}(\mathbb{F}_Q) = \frac{\left(\sqrt{1 + (Q-1)Q^{-r}} + (Q-1)\sqrt{1 - Q^{-r}}\right)^2}{Q^2}.
+   P_{2r}(\mathbb{F}_Q) = \frac{\left(\sqrt{1 + (Q-1)Q^{-r}} + (Q-1)\sqrt{1 - Q^{-r}}\right)^2}{Q^2},
    $$
-   In particular, $P_2(\mathbb{F}_Q) = 1 - (3 - 2\sqrt{2})Q^{-1} + O(Q^{-2})$.
+   with $P_2(\mathbb{F}_Q) = 1 - (3 - 2\sqrt{2})Q^{-1} + O(Q^{-2})$.
 
-**Proof.** Because $q$ is odd, the trace pairing on $R_q$ is nondegenerate and splits orthogonally across the $m$ CRT slots $\mathbb{F}_Q$, so the $c$-copy histogram $w_\ell^{(c)}$ is the product of the slot histograms, yielding $P_c(R_q) = P_c(\mathbb{F}_Q)^m$. On a single slot $\mathbb{F}_Q$, squaring maps $0$ to $0$ (multiplicity $1$) and is $2$-to-$1$ onto the $(Q-1)/2$ nonzero squares, leaving $(Q-1)/2$ absent phase labels. Substituting $w_0^{(1)} = 1/Q$ and $w_\ell^{(1)} = 2/Q$ for nonzero squares gives $P_1(\mathbb{F}_Q)$.
-
-For $c=2$, because $-2\zeta_4$ is a unit in $R_q$, the linear change of variables $(u,v) \mapsto (a,b) = (u+\zeta_4 v, u-\zeta_4 v)$ is a bijection on each slot $\mathbb{F}_Q^2$ sending $u^2+v^2$ to $ab$. There are $2Q-1$ pairs with $ab=0$ and $Q-1$ pairs for each nonzero $\ell \in \mathbb{F}_Q^\times$. Writing the two-copy distribution as $w^{(2)} = \mu + Q^{-1}(\delta_0 - \mu)$, where $\mu$ is uniform on $\mathbb{F}_Q$, we have $\mu * (\delta_0 - \mu) = 0$ and $(\delta_0 - \mu)^{*2} = \delta_0 - \mu$. Taking the $r$-fold convolution yields $w^{(2r)} = \mu + Q^{-r}(\delta_0 - \mu)$, whose square-root sum gives $P_{2r}(\mathbb{F}_Q)$. $\square$
-
-### Computational Verification and Controls
-
-Direct PGM Gram-matrix replays on $\mathbb{F}_{109}$ (computational basis, dimensions $109$ and $11{,}881$) and on $\mathbb{Z}_5[X]/(X^4+1)$ (orthonormal phase-fiber basis, checking all $390{,}625$ product-ring pairs) match Theorem 2.1 to within $2.67 \times 10^{-15}$.
+**Proof.** For odd $q$, the trace pairing splits orthogonally across the $m$ CRT slots $\mathbb{F}_Q$. On one slot, $u \mapsto u^2$ hits $0$ once and each of the $(Q-1)/2$ nonzero squares twice, yielding $P_1(\mathbb{F}_Q)$. For $c=2$, $(u,v) \mapsto (a,b)$ is invertible and sends $u^2+v^2$ to $ab$, which hits $0$ on $2Q-1$ pairs and every nonzero element on $Q-1$ pairs. Writing $w^{(2)} = \mu + Q^{-1}(\delta_0 - \mu)$ for uniform $\mu$ on $\mathbb{F}_Q$, idempotence of $\delta_0 - \mu$ under convolution gives $w^{(2r)} = \mu + Q^{-r}(\delta_0 - \mu)$ and $P_{2r}(\mathbb{F}_Q)$. $\square$
 
 | Ring / Parameter Set | $(n, q)$ | CRT Slots $m$ | $P_1(R_q)$ | $P_2(R_q)$ | $P_4(R_q)$ |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -81,66 +71,70 @@ Direct PGM Gram-matrix replays on $\mathbb{F}_{109}$ (computational basis, dimen
 | ML-DSA | $(256, 8380417)$ | $256$ | $8.6364 \times 10^{-78}$ | $0.9999947589$ | $1 - 1.09 \times 10^{-19}$ |
 | Falcon-512 | $(512, 12289)$ | $512$ | $7.7203 \times 10^{-155}$ | $0.9928773198$ | $1 - 6.90 \times 10^{-11}$ |
 
-Two negative controls sharpen the scope of Theorem 2.1:
-* **Inert finite-field control ($\mathbb{F}_7$):** Although $-1$ is a nonsquare in $\mathbb{F}_7$ and $u^2+v^2$ has no linear factorization, direct enumeration gives counts $[1, 8, 8, 8, 8, 8, 8]$ and $P_2(\mathbb{F}_7) = (1+12\sqrt{2})^2/343 \approx 0.941519$. Thus $\zeta_4$ is not required for surjectivity over finite fields, but makes the linearization constructive across the entire cyclotomic ring.
-* **Dyadic zero-divisor control ($\mathbb{Z}_{2^e}[X]/(X^n+1)$):** Over characteristic-$2$ and dyadic rings, $\det = -2\zeta_4$ is a zero-divisor. On $\mathbb{Z}_8[X]/(X^4+1)$ the linear map has a $16$-element kernel. On $\mathbb{Z}_4[X]/(X^2+1)$ and $\mathbb{Z}_8[X]/(X^2+1)$, two-copy recovery stalls at $1/8$ and $0.107364$ under the native trace (and $0.429458$, $0.422459$ under a faithful coefficient character).
+**Controls:** Over $\mathbb{F}_7$ ($-1$ nonsquare), $u^2+v^2$ remains surjective ($P_2 = 0.941519$) without linear factorization; over dyadic rings ($\mathbb{Z}_8[X]/(X^4+1)$), $-2\zeta_4$ is a zero-divisor with a $16$-element kernel, stalling two-copy recovery on $\mathbb{Z}_4[X]/(X^2+1)$ and $\mathbb{Z}_8[X]/(X^2+1)$ at $1/8$ and $0.107364$ under the native trace.
+
+### 2.2 Lifting to Rank-$r$ Lattice Gram Phase States (Bridge 1)
+
+To connect Theorem 2.1 directly to rank-$r$ module lattices and integral Gram matrices $Q = B^T B \in \operatorname{Sym}_r(R_q)$, consider the quadratic-form phase state on $\ell^2(R_q^r)$:
+
+$$
+|\Psi_Q\rangle = |R_q|^{-r/2} \sum_{u \in R_q^r} \chi(u^T Q u)\, |u\rangle.
+$$
+
+#### Theorem 2.2 (Two-Copy Linearization of Rank-$r$ Gram Phase States)
+
+1. **Single-copy QFT flatness:** If $Q \in \mathrm{GL}_r(R_q)$ is symmetric, applying $\mathcal{F}_{R_q^r}^\dagger$ to a single copy $|\Psi_Q\rangle$ produces a flat uniform measurement distribution ($|R_q|^{-r}$ on every output $y$), leaking zero entries of $Q$.
+2. **Symmetric two-copy graph collapse:** Applying $T_{\zeta_4}: |u\rangle|v\rangle \mapsto |u+\zeta_4 v\rangle|u-\zeta_4 v\rangle$ followed by $I \otimes \mathcal{F}_{R_q^r}^\dagger$ to $|\Psi_Q\rangle^{\otimes 2}$ cancels the cross term $\zeta_4(v^T Q u - u^T Q v) = 0$ and yields the exact linear graph state
+   $$
+   \bigl(I \otimes \mathcal{F}_{R_q^r}^\dagger\bigr)\, T_{\zeta_4}\, |\Psi_Q\rangle^{\otimes 2} = |R_q|^{-r/2} \sum_{a \in R_q^r} |a\rangle\, |Qa\rangle.
+   $$
+   Measuring $r$ linearly independent samples $(a_i, Qa_i)$ reconstructs $Q$ (or exposes $\ker Q$ directly when $Q$ is singular) with probability $1$.
+3. **Hermitian conjugate-pair collapse:** For Hermitian $Q = Q^\dagger$ under $\sigma(X) = X^{-1}$, $\operatorname{Tr}(v^\dagger Q u - u^\dagger Q v) = 0$. Applying $T_1: (u,v) \mapsto (u+v, u-v)$ followed by $I \otimes \mathcal{F}_{\mathrm{Herm}}^\dagger$ to the conjugate pair $|\Psi_Q\rangle \otimes |\Psi_Q^*\rangle$ yields $|R_q|^{-r/2}\sum_a |a\rangle|Qa\rangle$.
+
+**Verification and negative controls (`exp6`).** Both symmetric and Hermitian constructions recovered every tested modular Gram matrix and singular kernel exactly across $\mathbb{Z}_3[X]/(X^2+1)$, $\mathbb{Z}_5[i]$, and $\mathbb{Z}_3[X]/(X^4+1)$, with a maximum full-state graph residual of $4.30 \times 10^{-16}$ on a $43{,}046{,}721$-coordinate state. Two negative controls bound the mechanism precisely: (i) applying $T_{\zeta_4}$ to two *identical* copies of a non-symmetric Hermitian $Q$ fails to collapse to the target graph, and (ii) applying $T_{\zeta_4}$ and $I \otimes \mathcal{F}^\dagger$ to a real-amplitude Regev-style Gaussian state on $\mathbb{Z}_5[i]$ fails to collapse, retaining $2.96$ bits of conditional entropy. Thus the graph collapse is strictly a quadratic-phase / metaplectic effect, requiring an amplitude-to-phase conversion before applying to real-valued Gaussian coset states.
 
 ---
 
 ## 3. Non-Abelian Congruence Towers: $\mathrm{SL}_2$ vs. $\mathrm{SL}_r$ at $p=2$
 
-Moving from ideal lattices (rank $1$) to module lattices of small rank $r \ge 2$ over $R_k = \mathbb{Z}[\zeta_{2^k}]$ replaces abelian unit groups with the non-abelian congruence tower $\Gamma_r(I) = \ker\bigl(\mathrm{SL}_r(R) \to \mathrm{SL}_r(R/I)\bigr)$. We isolate two structural phenomena at $p=2$ that separate rank $2$ from rank $3$ and separate ramified dyadic towers from unramified odd primes.
+Moving from ideal lattices (rank $1$) to module lattices of small rank $r \ge 2$ over $R_k = \mathbb{Z}[\zeta_{2^k}]$ replaces abelian unit groups with the non-abelian congruence tower $\Gamma_r(I) = \ker\bigl(\mathrm{SL}_r(R) \to \mathrm{SL}_r(R/I)\bigr)$.
 
 ### Theorem 3.1 (Rank-Parity Split and Ramified Lifting Threshold)
 
 Let $Z_r(p^e) = Z\bigl(\mathrm{SL}_r(\mathbb{Z}/p^e\mathbb{Z})\bigr) = \{uI_r : u^r \equiv 1 \pmod{p^e}\}$.
 
-1. **Dyadic center parity:** For $p=2$, the center sizes $|Z_r(2^e)|$ for $e = 1,2,3,4,5,6$ are $1,2,4,4,4,4$ in rank $2$ ($Z_2(2^e) \cong C_2 \times C_2$ for $e \ge 3$, generated by $-I$ and the hidden central half-turn $z_e = (1+2^{e-1})I$), $1,1,1,1,1,1$ in rank $3$ (trivial at every depth), and $1,2,4,8,8,8$ in rank $4$ ($C_2 \times C_4$ for $e \ge 4$). By contrast, at $p=109$, $|Z_r(109^e)| = \gcd(r, 108)$ is constant ($2,3,4$) at every depth.
-2. **Hidden half-turn and torsion jump:** For every trace-zero binary matrix $A \in \mathfrak{sl}_2(\mathbb{F}_2)$ and determinant-one lift $I+2A \in \mathrm{SL}_2(\mathbb{Z}/8\mathbb{Z})$,
+1. **Dyadic center parity vs. noncentral Gram multipliers:** For $p=2$, the center sizes $|Z_r(2^e)|$ for $e = 1,\dots,6$ are $1,2,4,4,4,4$ in rank $2$ ($Z_2(2^e) \cong C_2 \times C_2$ for $e \ge 3$, generated by $-I$ and the hidden central half-turn $z_e = (1+2^{e-1})I$), $1,1,1,1,1,1$ in rank $3$ (trivial central/projective scalar fiber at every depth), and $1,2,4,8,8,8$ in rank $4$ ($C_2 \times C_4$ for $e \ge 4$). By contrast, at $p=109$, $|Z_r(109^e)| = \gcd(r, 108)$ is constant ($2,3,4$). Crucially, while restricting to $\mathrm{SL}_3(\mathbb{Z}/2^e\mathbb{Z})$ eliminates all nontrivial *central* scalar lift ambiguities, explicit noncentral orthogonal multipliers in $\mathrm{SO}_3(\mathbb{Z}/2^e\mathbb{Z})$ still preserve $M^T M \pmod{2^e}$.
+2. **Hidden half-turn and torsion jump:** For every $A \in \mathfrak{sl}_2(\mathbb{F}_2)$ and determinant-one lift $I+2A \in \mathrm{SL}_2(\mathbb{Z}/8\mathbb{Z})$,
    $$
    (I + 2A)^2 \equiv I + 4\bigl(A + \det(A)I\bigr) \pmod 8,
    \qquad
    (I + 4A)^2 \equiv I + 8A \pmod{16}.
    $$
-   For the golden matrix $C = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ at $e \ge 3$, the projective order is $t_e = 3 \cdot 2^{e-3}$, the matrix order is $2t_e = 3 \cdot 2^{e-2}$, and $C^{t_e} \equiv (1+2^{e-1})I \pmod{2^e}$. In $\mathrm{SL}_3(\mathbb{Z}/2^e\mathbb{Z})$, no nontrivial central half-turn exists.
-3. **Ramified cyclotomic threshold:** In $R_k = \mathbb{Z}[\zeta_{2^k}]$ with uniformizer $\varpi_k = 1 - \zeta_{2^k}$ and ramification degree $d_k = v_{\varpi_k}(2) = 2^{k-1}$, squaring $(I + \varpi_k^m A)^2 = I + 2\varpi_k^m A + \varpi_k^{2m} A^2$ exhibits quadratic collision for $1 \le m \le d_k$. For every $m \ge m_0(k) := d_k + 1$, squaring induces a linear isomorphism between *single adjacent graded layers*
+   For $C = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ at $e \ge 3$, the projective order is $t_e = 3 \cdot 2^{e-3}$, the matrix order is $2t_e = 3 \cdot 2^{e-2}$, and $C^{t_e} \equiv (1+2^{e-1})I \pmod{2^e}$. In $\mathrm{SL}_3(\mathbb{Z}/2^e\mathbb{Z})$, no nontrivial central half-turn exists.
+3. **Ramified cyclotomic threshold:** In $R_k = \mathbb{Z}[\zeta_{2^k}]$ with $\varpi_k = 1 - \zeta_{2^k}$ and $d_k = v_{\varpi_k}(2) = 2^{k-1}$, squaring $(I + \varpi_k^m A)^2 = I + 2\varpi_k^m A + \varpi_k^{2m} A^2$ collides for $1 \le m \le d_k$. For every $m \ge m_0(k) := d_k + 1$, squaring induces a linear isomorphism between *single adjacent graded layers*
    $$
    \Gamma_r(\varpi_k^m)/\Gamma_r(\varpi_k^{m+1}) \xrightarrow{\;\sim\;} \Gamma_r(\varpi_k^{m+d_k})/\Gamma_r(\varpi_k^{m+d_k+1})
    $$
    via multiplication by the unit $2/\varpi_k^{d_k}$, while the full $d_k$-layer quotient $\Gamma_r(\varpi_k^m)/\Gamma_r(\varpi_k^{m+d_k})$ has order $2^{d_k(r^2-1)}$.
 
-**Proof.** For (1), $(\mathbb{Z}/2^e\mathbb{Z})^\times \cong C_2 \times C_{2^{e-2}}$ for $e \ge 3$ is a $2$-group; hence $u^3 \equiv 1 \pmod{2^e}$ has only the trivial solution $u=1$, whereas $u^2 \equiv 1 \pmod{2^e}$ has the four solutions $\pm 1, \pm(1+2^{e-1})$. For (2), $\det(I+2A) = 1$ forces $\operatorname{tr}(A) \equiv 0 \pmod 2$, so Cayley--Hamilton gives $A^2 \equiv \det(A)I \pmod 2$, yielding the mod-$8$ collision; at $\Gamma_2(4)$ the quadratic term $16A^2$ vanishes modulo $16$. Direct induction from $C^3 = \left(\begin{smallmatrix}13&8\\8&5\end{smallmatrix}\right) \equiv 5I \pmod 8$ gives the projective order and central scalar $1+2^{e-1}$. For (3), comparing the valuations of $2\varpi_k^m A$ (valuation $m+d_k$) and $\varpi_k^{2m} A^2$ (valuation $2m$) yields $2m > m + d_k \iff m \ge d_k + 1$. Since $\det(I + \varpi_k^m A) = 1$ linearizes to $\operatorname{tr}(A) \equiv 0 \pmod{\varpi_k}$, each adjacent layer is isomorphic to $\mathfrak{sl}_r(\mathbb{F}_2)$ of size $2^{r^2-1}$, and $d_k$ stacked layers have total order $2^{d_k(r^2-1)}$. $\square$
+**Proof.** For (1), $(\mathbb{Z}/2^e\mathbb{Z})^\times \cong C_2 \times C_{2^{e-2}}$ ($e \ge 3$) is a $2$-group, so $u^3 \equiv 1$ has only $u=1$, while $u^2 \equiv 1$ has four solutions $\pm 1, \pm(1+2^{e-1})$. For (2), $\operatorname{tr}(A) \equiv 0 \pmod 2$ gives $A^2 \equiv \det(A)I \pmod 2$ by Cayley--Hamilton; induction from $C^3 \equiv 5I \pmod 8$ gives the half-turn. For (3), $2m > m+d_k \iff m \ge d_k+1$, and determinant linearization gives $\Gamma_r(\varpi_k^m)/\Gamma_r(\varpi_k^{m+1}) \cong \mathfrak{sl}_r(\mathbb{F}_2)$ of size $2^{r^2-1}$. $\square$
 
-Exhaustive verification over all $8$ trace-zero binary matrices and their $64$ determinant-one lifts modulo $8$, together with direct matrix-order checks for $C$ ($e=3,\dots,7$), $C \oplus [1]$, and the irreducible companion of $X^3-X^2-1$ ($e=1,\dots,6$), confirms zero mismatches. On $R_k$ ($k \in \{2,3,4\}$, $r \in \{2,3\}$), the measured uniform-lifting thresholds are $m_0 = 3, 5, 9$ as predicted.
+Exhaustive verification over all $8$ binary trace-zero matrices, $64$ mod-$8$ determinant-one lifts, $C$ ($e=3,\dots,7$), $C \oplus [1]$, the irreducible companion of $X^3-X^2-1$, and $R_k$ ($k=2,3,4$, thresholds $m_0 = 3,5,9$) passes with zero residual (`exp2`, `exp7`).
 
 ---
 
 ## 4. Dyadic Norm Descent and Conjugate-Embedding Shells
 
-In the power-of-two tower $K_k = \mathbb{Q}(\zeta_{2^k})$, let $\tau_k \in \operatorname{Gal}(K_k/K_{k-1})$ be the unique order-$2$ automorphism $\tau_k(\zeta_{2^k}) = -\zeta_{2^k}$. The relative norm $N(x) := x\tau_k(x) \in R_{k-1}$ folds orientation ($N(-x) = N(x)$) and halves precision ($v_{\varpi_{k-1}}(N(x)) = e$ for $v_{\varpi_k}(x) = e$). To undo this fold, define the baseline-subtracted displaced read for a known offset $h \in R_k$:
-
-$$
-B_h(x) := N(x+h) - N(x) - N(h) = \operatorname{Tr}_{K_k/K_{k-1}}\bigl(x\tau_k(h)\bigr).
-$$
+In $K_k = \mathbb{Q}(\zeta_{2^k})$, let $\tau_k(\zeta_{2^k}) = -\zeta_{2^k}$ and $N(x) := x\tau_k(x) \in R_{k-1}$. Define the displaced relative-norm read $B_h(x) := N(x+h) - N(x) - N(h) = \operatorname{Tr}_{K_k/K_{k-1}}(x\tau_k(h))$.
 
 ### Theorem 4.1 (Two-Offset Quadrature Recovery and Conjugate Shell Rank)
 
 Let $x = \varpi_k^e u$ and $h = \varpi_k^s b$ with $u,b \in R_k^\times$.
 
-1. **Single-trace blindness and quadrature repair:** A single displaced read $B_h(x)$ vanishes identically whenever $x\tau_k(h)$ is $\tau_k$-odd (for example, $x = Xh$). Writing $x\tau_k(h) = a + Xb$ with $a,b \in R_{k-1}$, the two-offset quadrature pair $(h, Xh)$ yields
-   $$
-   B_h(x) = 2a, \qquad B_{Xh}(x) = -2X^2 b,
-   $$
-   which uniquely recovers $x$ at adequate lower-ring precision with minimum downstairs valuation $\lfloor (e+s+d_k)/2 \rfloor$.
-2. **Conjugate-embedding rank acceleration:** On a split norm-$q^2$ shell in $R_k$, stacking discrete Fourier sampling matrices along $t$ Galois-conjugate embeddings $\rho_1,\dots,\rho_t$ modulo $q^e$ strictly outperforms increasing $q$-adic precision on a single embedding.
+1. **Single-trace blindness and quadrature repair:** A single displaced read $B_h(x)$ vanishes identically whenever $x\tau_k(h)$ is $\tau_k$-odd (observed in $36$ of $192$ tested rows). Writing $x\tau_k(h) = a + Xb$ over $R_{k-1}$, the two-offset quadrature pair $(h, Xh)$ yields $B_h(x) = 2a$ and $B_{Xh}(x) = -2X^2 b$, recovering $x$ (and invertible rank-$r$ Gram matrices $G = B^\dagger B$) with zero residual and minimum downstairs valuation $\lfloor (e+s+d_k)/2 \rfloor$.
+2. **Conjugate-embedding rank acceleration:** On a split norm-$q^2$ shell in $R_k$, stacking Fourier sampling matrices along $t$ conjugate embeddings modulo $q^e$ strictly outperforms increasing $q$-adic precision on a single embedding. On the $80$-mode norm-$17^2$ shell of $\mathbb{Z}[\zeta_8]$, two embeddings at depth $e=2$ achieve full rank $80$ (nullity $0$), whereas one embedding at depth $e=3$ leaves $8$ blind modes (rank $72$).
 
-**Proof.** Since $\tau_k(X) = -X$, we have $\operatorname{Tr}(a + Xb) = 2a$ and $\operatorname{Tr}\bigl(x\tau_k(Xh)\bigr) = \operatorname{Tr}\bigl(-X(a+Xb)\bigr) = -2X^2 b$. Because $2$ and $X^2$ are nonzero in $R_{k-1}$, both coordinates $(a,b)$ are recovered uniquely, and division by $\tau_k(h)$ recovers $x$. For (2), inverting the invertible DFT on each embedding reduces the column kernel to the integer bin-incidence matrix $\mathbf{1}[v_j(\rho_i) \equiv b \pmod{q^e}]$; stacking conjugate embeddings breaks the shared DC collision class across distinct prime ideals above $q$. $\square$
-
-Across $192$ scalar test rows ($k \in \{2,3,4,5\}$, $e \in \{1,2,3\}$, $s \in \{1,2\}$, $8$ unit pairs per panel), the single offset $B_h(x)$ vanished in $36$ rows, while the quadrature pair $(h, Xh)$ recovered $x$ with zero residual in all $192$ rows. Extending the entrywise $(1, X)$ offset schedule to rank-$r$ Gram matrices $G = B^\dagger B$ ($r \in \{1,2,3,4\}$) recovered $G \bmod \varpi_k^{3d_k+4}$ on all invertible fixtures (and separated conjugate twins where the baseline plus first offset collided), while explicit singular fixtures demonstrated that distinct unitary classes can share a Gram matrix modulo $\varpi_k^m$.
-
-On split norm-$q^2$ shells, the Gaussian shells ($k=2$, $q=109$ and $q=17$, $12$ modes) reproduced exact ranks $5, 9, 12$ on one line and $9, 12, 12$ on two lines at depths $e = 1,2,3$. On $\mathbb{Z}[\zeta_8]$ at $q=17$ ($80$ chosen representatives from $10$ ideal products and $8$ torsion rotations), two conjugate embeddings at depth $e=2$ achieve full rank $80$ (nullity $0$), whereas a single embedding at depth $e=3$ leaves $8$ blind modes (rank $72$):
-
-| Depth $e$ | $t=1$ Rank (Nullity) | $t=2$ Rank (Nullity) | $t=3$ Rank (Nullity) | $t=4$ Rank (Nullity) |
+| Depth $e$ ($\mathbb{Z}[\zeta_8]$, $q=17$) | $t=1$ Rank (Nullity) | $t=2$ Rank (Nullity) | $t=3$ Rank (Nullity) | $t=4$ Rank (Nullity) |
 | ---: | ---: | ---: | ---: | ---: |
 | $1$ | $17\ (63)$ | $33\ (47)$ | $49\ (31)$ | $57\ (23)$ |
 | $2$ | $57\ (23)$ | $80\ (0)$ | $80\ (0)$ | $80\ (0)$ |
@@ -148,85 +142,77 @@ On split norm-$q^2$ shells, the Gaussian shells ($k=2$, $q=109$ and $q=17$, $12$
 
 ---
 
-## 5. Iwasawa-Invariant and Non-Galois Immunity Boundaries
+## 5. Iwasawa-Invariant, Stickelberger-Index, and Non-Galois Boundaries (Bridge 2)
 
-The local mechanisms in Sections 2--4 exploit two global features of power-of-two cyclotomic rings: trivial $2$-primary class-group obstructions in the $\mathbb{Z}_2$-Iwasawa tower, and a Galois tower of quadratic extensions containing $\zeta_4$. To quantify what changes when a cryptographic ring leaves this regime, we evaluate exact relative class numbers
+To quantify the global algebraic contrast between power-of-two cyclotomics and alternative PQC rings, we compute exact relative class numbers $h^-(M)$ via generalized Bernoulli sums in rational cyclotomic quotients (cross-checked in PARI/GP), exact Stickelberger class-relation lattice indices $[\mathbb{Z}[G]^- : \mathcal{S}^-]$ via Smith Normal Form (relevant to CDW's class-relation lattice, while noting that CDPR's log-unit shortening and PHS's preprocessing carry separate resource costs), and Frobenius Galois certificates for NTRU Prime trinomials $f_p(X) = X^p - X - 1$.
 
-$$
-h^-(M) = Q_M w_M \prod_{\chi \text{ odd}} \left(-\frac{1}{2} B_{1,\chi^*}\right),
-\qquad
-B_{1,\chi^*} = \frac{1}{f_\chi} \sum_{a=1}^{f_\chi} a \chi^*(a),
-$$
+### Theorem 5.1 (Iwasawa, Stickelberger-Index, and Non-Galois Separation)
 
-in exact rational cyclotomic quotients (cross-checked independently in PARI/GP), alongside Frobenius cycle-type certificates for non-Galois NTRU Prime trinomials $f_p(X) = X^p - X - 1$.
+1. **Power-of-two vs. irregular-prime Stickelberger indices:** For prime-power conductors $m = p^k$, the exact index $[\mathbb{Z}[G]^- : \mathcal{S}^-]$ equals $h^-(m)$:
+   * Power-of-two tower ($m = 8, 16, 32, 64$): $[\mathbb{Z}[G]^- : \mathcal{S}^-] = 1, 1, 1, 17$ ($v_2 = 0$, consistent with Weber's all-level theorem $\lambda_2 = \mu_2 = 0$).
+   * Regular odd-prime controls ($m = 7, 11, 23$): $[\mathbb{Z}[G]^- : \mathcal{S}^-] = 1, 1, 3$ ($v_p = 0$).
+   * Irregular prime ($m = 37$): $[\mathbb{Z}[G]^- : \mathcal{S}^-] = 37$ (cokernel $C_{37}$, $v_{37} = 1$, $\lambda_{37}^- \ge 1$), matching $v_p(h^-(p)) = 1$ at $p = 37, 59, 67$ with Stickelberger eigenvalue valuation $1$ at irregular indices $2j = 32, 44, 58$.
+   * Composite control ($m = 108$): $h^-(108) = 19$ ($Q_{108} = 2$), with a unique odd mod-$19$ Stickelberger character of kernel $\{1, 53\}$.
+2. **Non-Galois NTRU Prime obstruction:** For $f_p(X) = X^p - X - 1$ ($p \in \{7, 11, 13, 17\}$), $\operatorname{disc}(f_p) = (-1)^{p(p-1)/2}\bigl(p^p - (p-1)^{p-1}\bigr)$, $\operatorname{Gal}(f_p/\mathbb{Q}) \cong S_p$ (certified by irreducibility, prime degree, and explicit Frobenius transpositions), the root field has no quadratic subfield, and its only roots of unity are $\pm 1$.
 
-### Theorem 5.1 (Iwasawa and Non-Galois Separation)
-
-1. **Trivial dyadic tower vs. irregular and composite conductors:** For $M \in \{4, 8, 16, 32, 64\}$, $h^-(M) \in \{1, 1, 1, 1, 17\}$ satisfies $v_2(h^-(M)) = 0$ (consistent with Weber's all-level theorem $\lambda_2 = \mu_2 = 0$). By contrast, for irregular primes $p \in \{37, 59, 67\}$, $v_p(h^-(p)) = 1$ ($\lambda_p^- \ge 1$) with Stickelberger eigenvalue valuation $1$ on the $\omega^{1-2j}$ eigenspaces at irregular indices $2j \in \{32, 44, 58\}$. At conductor $M = 108$, $h^-(108) = 19$ ($Q_{108} = 2$), and the unique odd mod-$19$ Stickelberger character has kernel $\{1, 53\}$.
-2. **Non-Galois NTRU Prime obstruction:** For $f_p(X) = X^p - X - 1$ with $p \in \{7, 11, 13, 17\}$, the exact discriminant is
-   $$
-   \operatorname{disc}(f_p) = (-1)^{p(p-1)/2}\bigl(p^p - (p-1)^{p-1}\bigr),
-   $$
-   $f_p$ is irreducible over $\mathbb{Q}$, $\operatorname{Gal}(f_p/\mathbb{Q}) \cong S_p$, the root field $\mathbb{Q}[X]/(f_p)$ has no quadratic subfield, and its only roots of unity are $\pm 1$.
-
-**Proof.** The relative class numbers and Stickelberger actions follow from exact arithmetic over $\mathbb{Q}(\zeta_{\mathrm{ord}})$. For $f_p(X) = X^p - X - 1$, irreducibility and prime degree $p$ imply that $\operatorname{Gal}(f_p/\mathbb{Q})$ acts primitively on the $p$ roots. Sampling Frobenius factorizations modulo the first $50$ unramified primes yields an explicit element whose power is a transposition (at first witness primes $3, 2, 19, 53$ for $p = 7, 11, 13, 17$), which by Jordan's theorem proves $\operatorname{Gal}(f_p/\mathbb{Q}) \cong S_p$. Because $p$ is odd, $\mathbb{Q}[X]/(f_p)$ contains no quadratic subfield and no non-real root of unity. $\square$
-
-| Conductor $M$ | $h^-(M)$ | Base $p$ | $v_p(h^-)$ | Iwasawa / Stickelberger Structure |
-| ---: | ---: | ---: | ---: | --- |
-| $4, 8, 16, 32, 64$ | $1, 1, 1, 1, 17$ | $2$ | $0$ | $\lambda_2 = \mu_2 = 0$ (Weber's theorem) |
-| $37$ | $37$ | $37$ | $1$ | $\lambda_{37}^- \ge 1$; irregular index $32$; $v_{37}(\theta) = 1$ |
-| $59$ | $41{,}241$ | $59$ | $1$ | $\lambda_{59}^- \ge 1$; irregular index $44$; $v_{59}(\theta) = 1$ |
-| $67$ | $853{,}513$ | $67$ | $1$ | $\lambda_{67}^- \ge 1$; irregular index $58$; $v_{67}(\theta) = 1$ |
-| $108$ | $19$ | $19$ | $1$ | $v_{109}(h^-) = 0$; unique odd mod-$19$ char. $\ker = \{1, 53\}$ |
+| Conductor $M$ | $h^-(M)$ | $[\mathbb{Z}[G]^- : \mathcal{S}^-]$ (`exp7`) | Base $p$ | $v_p(h^-)$ | Global Obstruction |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| $4, 8, 16, 32, 64$ | $1, 1, 1, 1, 17$ | $1, 1, 1, 17$ ($M \ge 8$) | $2$ | $0$ | $\lambda_2 = \mu_2 = 0$ (Weber) |
+| $7, 11, 23$ | $1, 1, 3$ | $1, 1, 3$ | $7, 11, 23$ | $0$ | Regular odd primes |
+| $37$ | $37$ | $37$ (cokernel $C_{37}$) | $37$ | $1$ | $\lambda_{37}^- \ge 1$, index $32$ |
+| $59, 67$ | $41{,}241,\; 853{,}513$ | --- | $59, 67$ | $1$ | $\lambda_p^- \ge 1$, indices $44, 58$ |
+| $108$ | $19$ | --- | $19$ | $1$ | Unique mod-$19$ char. $\ker = \{1, 53\}$ |
 
 ---
 
-## 6. Relative-Return Coherent Overlaps on Ideal Quotients
+## 6. Relative-Return Overlaps and Quantum Lag Acquisition (Bridge 3)
 
-Even when single-copy measurements are completely flat, relative phase between two quantum evolutions can expose an ideal divisor. Let $\mathfrak{I} = \mathfrak{q}_1 \mathfrak{q}_2 \subset R_k$ be a squarefree split ideal of odd norm $N = q_1 q_2$ so that $R_k/\mathfrak{I} \cong \mathbb{Z}/N\mathbb{Z}$. On $\mathcal{H} = \ell^2(\mathbb{Z}/N\mathbb{Z})$, define the finite metaplectic unitary $U = \mathcal{F}^\dagger \widehat{L}^{-1} \mathcal{F} \widehat{L}$ lifting $C = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, where $\widehat{L}|x\rangle = \omega^{x^2/2}|x\rangle$, $\omega = e^{2\pi i/N}$, and $1/2 = (N+1)/2 \bmod N$. Put $|\psi_t\rangle = U^t |0\rangle$.
+Let $\mathfrak{I} = \mathfrak{q}_1 \mathfrak{q}_2 \subset R_k$ be a squarefree split ideal of odd norm $N = q_1 q_2$ ($R_k/\mathfrak{I} \cong \mathbb{Z}/N\mathbb{Z}$), and let $U = \mathcal{F}^\dagger \widehat{L}^{-1}\mathcal{F}\widehat{L}$ lift $C = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ on $\ell^2(\mathbb{Z}/N\mathbb{Z})$ with $|\psi_t\rangle = U^t |0\rangle$.
 
-### Theorem 6.1 (Relative-Return Coherent Overlap)
+### Theorem 6.1 (Relative-Return Overlap and QPE Lag Acquisition)
 
-For any odd modulus $N$ and ticks $s, t \in \mathbb{Z}$, the single-copy position distribution of $|\psi_t\rangle$ is uniform on the $N/g_t$ multiples of $g_t = \gcd(N, F_{2t})$, while the two-state coherent overlap satisfies
+1. **Flat marginals vs. SWAP-test overlap (`exp5`):** The single-copy position distribution of $|\psi_t\rangle$ is uniform on multiples of $g_t = \gcd(N, F_{2t})$, while $|\langle \psi_s | \psi_t \rangle|^2 = \gcd(N, F_{2(t-s)})/N$. Whenever $g_s = g_t = 1$ and $g_{t-s} \in \{q_1, q_2\}$, single-copy marginals are flat ($1/N$), while a SWAP test exposes $g_{t-s}/N$.
+2. **Maslov-phase-free QPE lag acquisition (`exp8`):** Preparing the history state $|\Phi_M\rangle = M^{-1/2}\sum_{t=0}^{M-1} |t\rangle \otimes U^t|0\rangle$ and applying $\mathcal{F}_M$ to the tick register yields $\Pr(k) = M^{-2}\|\sum_t e^{-2\pi ikt/M} U^t|0\rangle\|^2$. Taking differences $(k_1 - k_2)/M$ between high-probability peaks cancels any global metaplectic (Maslov) phase $\phi_0$ in $U^{T_{\mathrm{mat}}} = e^{i\phi_0}I$, allowing continued-fraction extraction of divisors of $T_{\mathrm{mat}}$ and factor recovery via $\gcd(N, F_{2d})$ from $N$ alone.
+3. **Deferred-measurement invariance vs. classical probability FFT:** Tracing out an unread computational-basis measurement on the position register leaves $\rho_{\mathrm{tick}}$ and $\Pr(k)$ invariant (verified to $5.21 \times 10^{-17}$), whereas taking the classical FFT of the position probabilities $|\langle x|U^t|0\rangle|^2$ peaks at DC and measures a separate, coherence-erased statistic.
 
-$$
-|\langle \psi_s | \psi_t \rangle|^2 = |\langle 0 | U^{t-s} | 0 \rangle|^2 = \frac{\gcd(N, F_{2(t-s)})}{N}.
-$$
+| Ideal Quotient ($N$) | Exact $T_{\mathrm{mat}}$ | SWAP Overlap (`exp5`) | QPE Recovered Factors (`exp8`) | 2-Draw Factor Mass | Random-Lag Hit Rate |
+| --- | ---: | ---: | --- | ---: | ---: |
+| $\mathbb{Z}/403\mathbb{Z}$ ($13 \cdot 31$) | $210$ | $1/31$ ($5.55 \times 10^{-17}$) | $13, 31$ | $11.47\%$ | $4/21$ |
+| $\mathbb{Z}[i]$ norm $493$ ($17 \cdot 29$) | $126$ | $1/17$ ($1.60 \times 10^{-16}$) | $17, 29$ | $14.47\%$ | $2/9$ |
+| $\mathbb{Z}[\zeta_8]$ norm $697$ ($17 \cdot 41$) | $180$ | $1/41$ ($1.21 \times 10^{-16}$) | $17, 41$ | $8.60\%$ | $17/90$ |
 
-In particular, whenever $g_s = g_t = 1$ and $g_{t-s} \in \{q_1, q_2\}$, both individual position marginals are uniform ($1/N$ on every site), whereas a SWAP test measures $|\langle \psi_s | \psi_t \rangle|^2 = g_{t-s}/N$ with acceptance probability $(1 + g_{t-s}/N)/2$. Position dephasing collapses the Hilbert--Schmidt overlap to $1/N$ and trace distance to $0$.
-
-**Proof.** By Weyl covariance, $U^t D(0,m) U^{-t} = D(b_t m, d_t m)$ where $b_t = (C^t)_{12} = F_{2t}$ and $d_t = (C^t)_{22}$. Expanding $|0\rangle\langle 0| = N^{-1}\sum_m D(0,m)$, a diagonal entry $\langle z| D(b_t m, d_t m) |z\rangle$ is nonzero only when $b_t m \equiv 0 \pmod N$, i.e., $m$ is a multiple of $N/g_t$. Since $\det C^t = 1$, $d_t$ is invertible modulo $g_t$, so summing the character gives $g_t/N$ when $g_t \mid z$ and $0$ otherwise. Unitarity gives $|\langle \psi_s | \psi_t \rangle|^2 = |\langle 0 | U^{t-s} | 0 \rangle|^2 = g_{t-s}/N$. $\square$
-
-| Ideal Quotient ($N$) | Ticks $(s,t)$ | $\gcd(N, F_{2(t-s)})$ | Exact Overlap | Residual |
-| --- | --- | ---: | ---: | ---: |
-| $\mathbb{Z}/403\mathbb{Z}$ ($13 \cdot 31$) | $(1, 8)$ | $13$ | $1/31$ | $5.55 \times 10^{-17}$ |
-| $\mathbb{Z}[i]/((17,X-4)(29,X-12))$ ($493$) | $(1, 8)$ | $29$ | $1/17$ | $1.60 \times 10^{-16}$ |
-| $\mathbb{Z}[\zeta_8]/((17,X-2)(41,X-3))$ ($697$) | $(2, 11)$ | $17$ | $1/41$ | $1.21 \times 10^{-16}$ |
-
-All six endpoint marginals agree with the uniform distribution to within $1.74 \times 10^{-17}$ per site. At $N=403$, position dephasing gives Hilbert--Schmidt overlap $1/403$ and trace distance $7.95 \times 10^{-16}$ (exact $0$).
+*(Scope note: These finite simulations verify $N$-only witness acquisition on the three fixtures; an asymptotic quantum speedup claim would require a controlled-$U^{2^j}$ circuit compilation and end-to-end gate-cost accounting.)*
 
 ---
 
-## 7. Implications for Cyclotomic Quantum Lattice Algorithms
+## 7. Audit Against Anthropic's November 2026 Lattice Cryptography Papers
 
-The results in Sections 2--6 provide a modular diagnostic lens for evaluating quantum algorithms on integral lattices and small-rank module lattices over power-of-two cyclotomic rings (including forthcoming quasi-polynomial reductions currently under discussion in the post-quantum cryptography community):
+On November 30, 2026, Anthropic released four Lean 4–formalized papers on lattice cryptography (`anthropics/formal-math`, PR #66) [8–11]:
+* **Paper 1** [8]: *Galactic quasi-polynomial quantum algorithms for integral and module lattices* (283 pp.), which samples discrete Gaussians on duals of integral lattices and computes the Arakelov canonical filtration of module lattices of polylogarithmic rank $k$ over $R = \mathbb{Z}[x]/(x^n+1)$ ($n = 2^\ell$) in time $2^{C\log^2 m_*}\beta^C$ with $m_* = \lceil (2n)^{Ck_*^2}2^{Ck_*^4}\rceil$.
+* **Papers 2–4** [9–11]: *Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP* (114 pp., introducing the smoothing filtration $X_{(s)}$ and extending Ajtai/Regev below the smoothing parameter, including Module-SIS over $\mathbb{Z}[x]/(x^N+1)$ in §10); *A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates* (95 pp., using rank-one covariance updates and Blaschke-weighted central differences); and *Public-key encryption from GapSVP within $\tilde{O}(n)$, classically* (49 pp., using Wishart-averaged hybrids).
 
-1. **Quantum readout bottlenecks (Theorems 2.1 and 6.1):** Where single-copy quantum Fourier sampling on quadratic-phase or coset states suffers exponential $2^{-m}$ collapse or flat uniform marginals, two-copy coherent linearization via $\zeta_4 = X^{n/2}$ and relative-return SWAP-test overlaps provide exact, constructive readout upgrades.
-2. **Small-rank ceilings (Theorem 3.1):** The sharp center-parity split between $\mathrm{SL}_2(\mathbb{Z}/2^e\mathbb{Z})$ (which expands to $C_2 \times C_2$ with a hidden central half-turn) and $\mathrm{SL}_3(\mathbb{Z}/2^e\mathbb{Z})$ (trivial center at all depths), together with the ramified lifting threshold $m_0(k) = 2^{k-1}+1$, identifies exact non-abelian congruence invariants that distinguish rank-$2$ module lattices from higher-rank modules.
-3. **Ring-selection immunity (Theorem 5.1):** Any reduction relying on the pure quadratic $\mathbb{Z}_2$-tower or trivial $2$-primary Iwasawa invariants ($\lambda_2 = \mu_2 = 0$) faces provable algebraic obstructions when moving to irregular-prime cyclotomic conductors ($\lambda_p^- \ge 1$) or non-Galois NTRU Prime rings ($\operatorname{Gal} \cong S_p$, no quadratic subfield, roots of unity $\{\pm 1\}$).
+Auditing the full proofs of Papers 1–4 against our eight-experiment suite reveals two direct algebraic overlaps, one important structural distinction, and one sharp negative boundary:
+
+1. **Dyadic congruence lifting and $\Gamma(4)$ torsion-freeness (Paper 1 §§2, 40 vs. Theorem 3.1):** Paper 1 Part 1 constructs its hidden-subgroup 2-group $\Gamma = (\mathbb{Z}/2^{\kappa-1})^{r\times r}$ with $x*y = x+y+2xGy$ and central series $\Gamma_i/\Gamma_{i+1} \cong \mathbb{F}_2^{r\times r}$ (`Definition 2.4`, `Lemma 2.5`), using the exact dyadic squaring relation $(1+2X)^2 - 1 = 4(X+X^2) \in 4\mathfrak{n}$ together with Minkowski's lemma (`Proposition 2.1`: $(h-1)L \subseteq 4L \implies h = 1$) to prove that isometries trivial on $J^\#/2J$ are involutions (`Proposition 2.3(b)`). This is the exact same $\Gamma(2) \to \Gamma(4)$ quadratic collision isolated in Theorem 3.1(2) (`exp2`). Moreover, Paper 1 Part 5 (`§40`, `Theorem 31.5`) computes $\mathbb{Z}[\zeta]$-linear module-LIP isometries using complete flags modulo $(1-\zeta)\Lambda = \varpi_k \Lambda$, directly paralleling our ramified congruence tower $\Gamma_r(\varpi_k^m)$ and lifting threshold $m_0(k) = 2^{k-1}+1$ in Theorem 3.1(3).
+2. **Maximal-real $\mathcal{O}_N$ tower recursion vs. Stickelberger class lattices (Paper 1 §§9.6, 15, 23 vs. Theorems 4.1 and 5.1):** Crucially, Paper 1 Parts 2–3 do *not* use Stickelberger ideals or CDW class-group shortening (`exp7`). Instead, Paper 1 passes from $R = \mathbb{Z}[x]/(x^n+1)$ to the maximal real subfield $\mathcal{O}_N = \mathbb{Z}[z+z^{-1}]$ ($N = \lceil n/2 \rceil$, `Definition 15.1`, `Lemma 15.7`) and computes the canonical filtration via totally positive definite integral forms on Weyl modules $L_\nu(U)$. Its recursion (`§23`, `Remark 23.10`) relies on three properties of $\mathcal{O}_N$: (i) the pure quadratic tower $\mathcal{O}_N \supset \mathcal{O}_{N/2} \supset \dots \supset \mathbb{Z}$ (mapping rank $2$ over $\mathcal{O}_N$ to rank $4$ over $\mathcal{O}_{N/2}$), (ii) the prime ideal $\mathfrak{p} = (2-\theta_1)\mathcal{O}_N$ above $2$ having norm $2$ (`Lemma 15.3`), and (iii) the orthogonal normalized trace basis $\theta_0,\dots,\theta_{N-1}$ with $\mathcal{O}_N \subseteq \mathcal{O}_N^\# \subseteq \frac{1}{2}\mathcal{O}_N$ (`Lemma 15.2`). Paper 1 §9.6 explicitly notes that NTRU-HPS, NTRU-HRSS, and **NTRU Prime** are not of the form $R$, and §10.3 shows that canonical-filtration invariance fails even for $\mathbb{Z}[\sqrt{-5}]$. Our Theorem 5.1(2) (`exp4`)—certifying $\operatorname{Gal}(X^p-X-1/\mathbb{Q}) \cong S_p$ with no quadratic subfield and only $\{\pm 1\}$ as roots of unity—supplies the exact Galois-theoretic obstruction explaining why Part 3's tower recursion cannot start on NTRU Prime.
+3. **Why two-copy $\zeta_4$-linearization does *not* directly collapse Paper 1's $2^{840}$-copy bottleneck (Paper 1 §§3–4, 8 vs. Theorem 2.2):** Paper 1's galactic overhead stems from `Construction 4.3` / `Theorem 4.11`, which uses $w = r^2+1$ copies per level across $\kappa - 2$ levels, preparing $N = 2\mu w^{\kappa-2} \approx 2^{841}$ copies of the class state $\Theta = Z^{-1/2}\sum_{B,T} f(B,T)|B \bmod 2^\kappa J, \operatorname{Gram}(B), T\rangle$ (`Definition 3.4`) at rank $m = 1024$ (`§8`). Because $\Theta$ carries **real positive Gaussian amplitudes** rather than quadratic phases, our `exp6` negative control (showing that real-amplitude Gaussian states retain $2.96$ bits of conditional entropy under $T_{\zeta_4}$ instead of collapsing to a linear graph state) explains directly why Theorem 2.2 does *not* drop into `Definition 3.4` without a prior phase-encoding step. Whether a phase-encoded Gram-oracle variant of `Definition 3.4` can reduce the $(r^2+1)^{\kappa-2}$ copy blowup remains an open question.
 
 ---
 
 ## 8. Reproducibility and Verification Ledger
 
-All numerical, symbolic, and state-vector results are produced by a self-contained Python suite (`cyclotomic-observer-suite/`, managed via `uv` with `numpy`, `scipy`, and `sympy`) containing five independent experiment modules (`exp1_two_copy_phase.py` through `exp5_relative_overlap.py`) and a master runner `run_all.py`.
-
-Running `uv run python run_all.py` exits with status `0`: all **154 mechanics checks** and all **5 specification assertions** pass with zero discrepancies. The archived `original-specification/SUMMARY.md` preserves the initial exploratory run and the three sharper mathematical refinements it uncovered (single-layer $\Gamma_m/\Gamma_{m+1}$ squaring isomorphism, two-offset $(h, Xh)$ quadrature recovery, and the exact odd-degree trinomial discriminant). An independent clean-room replay reproduced all five JSON receipts byte for byte, and an independent PARI/GP computation verified all nine relative class numbers and Hasse unit indices in Section 5.
+All results are generated by `cyclotomic-observer-suite/` (`uv`, `numpy`, `scipy`, `sympy`) via `exp1_two_copy_phase.py` through `exp8_bridge3_qpe_lag_acquisition.py`. Running `uv run python run_all.py` exits with status `0` across all **8 experiments** with two byte-identical reruns. The archived `original-specification/SUMMARY.md` preserves the initial 5-module exploratory run and the three mathematical refinements it uncovered. An independent clean-room replay reproduced `exp1`–`exp5` byte for byte, and PARI/GP independently verified all nine relative class numbers and Hasse unit indices in Section 5.
 
 ## References
 
-1. Y. C. Eldar and G. D. Forney. *On quantum detection and the square-root measurement*. IEEE Transactions on Information Theory 47(3), 858--872 (2001).
-2. L. C. Washington. *Introduction to Cyclotomic Fields*, 2nd ed. Graduate Texts in Mathematics 83, Springer (1997).
+1. Y. C. Eldar and G. D. Forney. *On quantum detection and the square-root measurement*. IEEE Trans. Inf. Theory 47(3), 858--872 (2001).
+2. L. C. Washington. *Introduction to Cyclotomic Fields*, 2nd ed. Springer (1997).
 3. H. Weber. *Lehrbuch der Algebra*, Vol. 2, Vieweg (1899).
-4. H. Osada. *The Galois groups of the polynomials $X^n + aX^l + b$*. Journal of Number Theory 25(2), 230--238 (1987).
-5. J. H. Hannay and M. V. Berry. *Quantization of linear maps on a torus---Fresnel diffraction by a periodic grating*. Physica D 1(3), 267--290 (1980).
+4. H. Osada. *The Galois groups of the polynomials $X^n + aX^l + b$*. J. Number Theory 25(2), 230--238 (1987).
+5. R. Cramer, L. Ducas, C. Peikert, and O. Regev. *Recovering short generators of principal ideals in cyclotomic rings*. EUROCRYPT 2016 (CDPR).
+6. R. Cramer, L. Ducas, and B. Wesolowski. *Short Stickelberger class relations and application to Ideal-SVP*. EUROCRYPT 2017 (CDW).
+7. A. Pellet-Mary, G. Hanrot, and D. Stehlé. *Approx-SVP in ideal lattices with pre-processing*. EUROCRYPT 2019 (PHS).
+8. Anthropic. *Galactic quasi-polynomial quantum algorithms for integral and module lattices*. Preprint, Nov. 2026 (`github.com/anthropics/formal-math`, PR #66).
+9. Anthropic. *Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP*. Preprint, Nov. 2026 (`github.com/anthropics/formal-math`, PR #66).
+10. Anthropic. *A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates*. Preprint, Nov. 2026 (`github.com/anthropics/formal-math`, PR #66).
+11. Anthropic. *Public-key encryption from GapSVP within $\tilde{O}(n)$, classically: an adaptive reduction to decision LWE in dimension $kn$ with exponential modulus*. Preprint, Nov. 2026 (`github.com/anthropics/formal-math`, PR #66).

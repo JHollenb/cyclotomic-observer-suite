@@ -11,9 +11,12 @@ import exp5_relative_overlap as exp5
 import exp6_bridge1_gram_linearization as exp6
 import exp7_bridge2_cdw_obstructions as exp7
 import exp8_bridge3_qpe_lag_acquisition as exp8
+import exp9_maximal_real_tower as exp9
 from common import RECEIPTS, result, write_receipt
 
-EXPERIMENTS = (exp1, exp2, exp3, exp4, exp5, exp6, exp7, exp8)
+EXPERIMENTS = (exp1, exp2, exp3, exp4, exp5, exp6, exp7, exp8, exp9)
+PAPER1 = ("https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/"
+          "lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf")
 
 
 def table(headers, rows):
@@ -68,6 +71,9 @@ def tower_summary(receipt):
               for label,rows in m["orders"].items()]
     layers = [(k,r,row["d"],row["threshold"],row["one_layer_size"],row["d_layer_quotient_size"])
               for label,row in m["ramified"].items() for k,r in [label.split("/")]]
+    adjoint = m["paper1_adjoint_group"]
+    adjoint_rows = [(rank,row["ambient_size"],row["integral_isometry_count"],row["hidden_size"],row["order_two_count"],
+                     max(row["residuals"].values())) for rank,row in adjoint.items()]
     return [
         "## 2. Special linear congruence towers",
         table(["p", "r", "Center sizes at e=1…6", "Scalar generating sets at e=1…6"],centers),
@@ -77,6 +83,12 @@ def tower_summary(receipt):
         f"The mod-8 check covers {sum(row['SL2_lifts_mod_8'] for row in m['dyadic_lifts'])} determinant-one lifts.",
         "From m=d+1 onward, squaring induces a linear isomorphism between **adjacent** graded layers at m and m+d. "
         "The quotient from level m to level m+d has d layers. Its order is 2^(d(r²−1)).",
+        "### Adjoint 2-group",
+        table(["Fixture","Ambient Γ size","Integral isometries","Hidden subgroup size",
+               "Order-two elements","Maximum exact residual"],adjoint_rows),
+        f"The rank-two residual compares the four x-classes modulo 4 with Example 2.7, including the identity. "
+        f"All integral h in the hidden subgroup square to I. The full ambient Γ is nonabelian in both fixtures. "
+        f"[Paper 1, Definitions and results in §2]({PAPER1})",
     ]
 
 
@@ -124,6 +136,7 @@ def iwasawa_summary(receipt):
         *(next(iter(row["witness_primes"][w]),"∅") for w in ("transposition","p_cycle","p_minus_1_cycle")),
         seq(row["x2_plus_1_divides_reduction_at"]) or "∅")
         for p,row in m["ntru"].items()]
+    stability = m["paper1_non_semistable_control"]
     return [
         "## 4. Iwasawa and non-Galois controls",
         table(["Conductor", "h⁻", "p", "vₚ(h⁻)", "Iwasawa or base-prime result"],h_rows),
@@ -139,6 +152,12 @@ def iwasawa_summary(receipt):
         "and their only roots of unity are ±1. Each splitting field contains its quadratic discriminant subfield. "
         "[Osada’s Galois group result](https://tohoku.repo.nii.ac.jp/records/107899)",
         "The exact odd-degree discriminant is (−1)^(p(p−1)/2) · (p^p − (p−1)^(p−1)).",
+        "### Non-semistable canonical embedding",
+        f"The two basis norm squares are {seq(stability['basis_norm_squared'])}. The whole lattice has normalized "
+        f"determinant {stability['whole_normalized_determinant']} and the unique shortest line has normalized "
+        f"determinant {stability['line_normalized_determinant']}. Multiplication by √−5 sends 1 outside that line. "
+        f"The cyclotomic controls have irreducible isometric generator actions. "
+        f"[Paper 1, §10.3]({PAPER1})",
     ]
 
 
@@ -165,8 +184,9 @@ def gram_bridge_summary(receipt):
     rows = [(name, f"{row['full_dimension']:,}", row["additive_image_size"],
              row["recovery"]["kernel_size"], f"{residuals[name]['single_copy_probability']:.3g}",
              f"{residuals[name]['two_copy_vector']:.3g}", residuals[name]["exact_gram"])
-            for name,row in measured.items() if name!="real_control"]
+            for name,row in measured.items() if "recovery" in row]
     negative = measured["real_control"]
+    toy = measured["paper1_class_state_toy"]
     hermitian_controls = [(name, f"{row['identical_copy_control']['vector_residual']:.6g}")
                           for name,row in measured.items() if "identical_copy_control" in row]
     return [
@@ -178,6 +198,13 @@ def gram_bridge_summary(receipt):
         f"The real-amplitude control retains {negative['conditional_entropy_bits']:.6f} bits of conditional entropy, "
         f"with a weighted mean largest conditional probability of {negative['weighted_max_conditional_probability']:.6f}.",
         "The measured graph recovers modular phase-form coefficients. An application to lattice isomorphism requires an input reduction and its own resource analysis.",
+        "### Class-state-style control",
+        f"The Gaussian toy retains {toy['class_entropy_bits']:.6f} bits of conditional entropy. The phase control "
+        f"has {toy['phase_entropy_bits']:.3g} bits and a graph mass residual of {toy['phase_graph_mass_residual']:.3g}. "
+        f"The exact tagged witness has {toy['exact_witness']['pre_fft_row_nonzeros']} nonzero amplitudes in a "
+        f"{toy['exact_witness']['row_width']}-entry pre-Fourier row, ruling out a single Fourier character. "
+        f"The odd-modulus toy retains a squared-norm tag and fixed auxiliary T. "
+        f"[Paper 1, Definition 3.4]({PAPER1})",
     ]
 
 
@@ -233,9 +260,29 @@ def lag_bridge_summary(receipt):
     ]
 
 
+def real_tower_summary(receipt):
+    rows = [
+        (N, f"`{row['polynomial']}`",seq(row["trace_gram"][j][j] for j in range(N)),
+         row["norm_2_minus_theta"],seq(row["ideal_smith_diagonal"]),
+         len(receipt["residuals"][N]["quadrature"]),
+         sum(error!="0" for error in receipt["residuals"][N]["quadrature"]))
+        for N,row in receipt["measured"].items()
+    ]
+    return [
+        "## 9. Maximal real subfield tower",
+        table(["N","Chebyshev polynomial","Normalized trace diagonal","Uniformizer norm",
+               "Ideal Smith diagonal","Quadrature cases","Nonzero recovery residuals"],rows),
+        "The normalized trace basis and its dual agree exactly. The quotient by (2−θ₁) is F₂, and "
+        "multiplying two trace-dual elements by 4 gives an integral element.",
+        f"The two real-field offsets h and θ₁h recover x exactly. A fixed-field h has the τ-odd line as its "
+        f"one-read kernel. For general h, the kernel is h times that line. These are displaced-norm checks on "
+        f"the real fields used in Part 3. [Paper 1, Definition 15.1, Lemmas 15.2–15.3, and §23]({PAPER1})",
+    ]
+
+
 def write_summary(receipts):
     sections = [phase_summary,tower_summary,descent_summary,iwasawa_summary,overlap_summary,
-                gram_bridge_summary,stickelberger_bridge_summary,lag_bridge_summary]
+                gram_bridge_summary,stickelberger_bridge_summary,lag_bridge_summary,real_tower_summary]
     blocks = ["# Cyclotomic Observer-Geometry and Iwasawa-Obstruction Suite"]
     statuses, failures, assertions = [], [], []
     for module,formatter in zip(EXPERIMENTS,sections):
@@ -268,7 +315,7 @@ def bridge_highlights(receipts):
     gram, stickelberger, lag = (receipts[module.NAME] for module in (exp6,exp7,exp8))
     lines = []
     if "exception" not in gram:
-        cases = [row for key,row in gram["measured"].items() if key!="real_control"]
+        cases = [row for row in gram["measured"].values() if "recovery" in row]
         largest = max(row["full_dimension"] for row in cases)
         worst = max(row["graph"]["vector_residual"] for row in cases)
         recovered = sum(row["recovery"]["exact_matrix_residual"]==0

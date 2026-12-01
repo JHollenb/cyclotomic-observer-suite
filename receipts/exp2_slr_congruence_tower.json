@@ -42,6 +42,40 @@
         1
       ]
     ],
+    "paper1_adjoint_group": {
+      "action_modulus": 8,
+      "basis_change": {
+        "rank2": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "rank3": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "kappa": 3,
+      "x_modulus": 4
+    },
     "primes": [
       2,
       109
@@ -1043,6 +1077,563 @@
           "verified": true
         }
       ]
+    },
+    "paper1_adjoint_group": {
+      "rank2": {
+        "ambient_noncommutative": true,
+        "ambient_noncommutative_witness": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "ambient_size": 256,
+        "basis": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected_x_mod4": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        ],
+        "faithful_hidden_classes": 4,
+        "gram": [
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "gram_determinant": 1,
+        "h_mod4": [
+          [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "hidden_size": 4,
+        "identity_count": 1,
+        "integral_isometry_count": 8,
+        "order_two_count": 3,
+        "residuals": {
+          "ambient_inverse": 0,
+          "ambient_representation": 0,
+          "hidden_product": 0,
+          "isometry": 0,
+          "kernel_mod4": 0,
+          "paper_x_mod4": 0,
+          "projection": 0,
+          "square": 0
+        },
+        "x_mod4": [
+          [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "rank3": {
+        "ambient_noncommutative": true,
+        "ambient_noncommutative_witness": [
+          [
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "ambient_size": 262144,
+        "basis": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "expected_x_mod4": null,
+        "faithful_hidden_classes": 8,
+        "gram": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "gram_determinant": 1,
+        "h_mod4": [
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "hidden_size": 8,
+        "identity_count": 1,
+        "integral_isometry_count": 48,
+        "order_two_count": 7,
+        "residuals": {
+          "ambient_inverse": 0,
+          "ambient_representation": 0,
+          "hidden_product": 0,
+          "isometry": 0,
+          "kernel_mod4": 0,
+          "paper_x_mod4": 0,
+          "projection": 0,
+          "square": 0
+        },
+        "x_mod4": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              3,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
     },
     "ramified": {
       "2/2": {
@@ -2082,6 +2673,7 @@
     }
   },
   "mechanics_checks": {
+    "adjoint group law, projections and exact isometry squares": true,
     "centers/109/2": true,
     "centers/109/3": true,
     "centers/109/4": true,
@@ -2157,6 +2749,24 @@
     "golden_half_turn": "1+2^(e-1)",
     "golden_projective_order": "3*2^(e-3)",
     "odd_center_size": "gcd(r,108)",
+    "paper1_adjoint_group": {
+      "example_2_7_gram": [
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "hidden_sizes": [
+        4,
+        8
+      ],
+      "hidden_subgroup": "integral isometries equal to I modulo 2, including the identity",
+      "law": "x+y+2xGy modulo 4"
+    },
     "ramified_d_layer_size": "2^(d*(r^2-1))",
     "ramified_single_layer_size": "2^(r^2-1)",
     "ramified_square": "I+2*pi^m*A+pi^(2m)*A^2 mod pi^(m+d+1)",
@@ -2237,6 +2847,28 @@
       0,
       0
     ],
+    "paper1_adjoint_group": {
+      "rank2": {
+        "ambient_inverse": 0,
+        "ambient_representation": 0,
+        "hidden_product": 0,
+        "isometry": 0,
+        "kernel_mod4": 0,
+        "paper_x_mod4": 0,
+        "projection": 0,
+        "square": 0
+      },
+      "rank3": {
+        "ambient_inverse": 0,
+        "ambient_representation": 0,
+        "hidden_product": 0,
+        "isometry": 0,
+        "kernel_mod4": 0,
+        "paper_x_mod4": 0,
+        "projection": 0,
+        "square": 0
+      }
+    },
     "ramified/2/2/threshold": 0,
     "ramified/2/3/threshold": 0,
     "ramified/3/2/threshold": 0,
@@ -2245,6 +2877,7 @@
     "ramified/4/3/threshold": 0
   },
   "specification_assertions": {
-    "For m >= d+1, squaring identifies Gamma_m/Gamma_(m+1) with Gamma_(m+d)/Gamma_(m+d+1)": true
+    "For m >= d+1, squaring identifies Gamma_m/Gamma_(m+1) with Gamma_(m+d)/Gamma_(m+d+1)": true,
+    "Paper 1 adjoint involutory subgroup contains 4 and 8 elements including identity": true
   }
 }

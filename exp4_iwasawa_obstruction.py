@@ -169,6 +169,52 @@ def ntru(p):
         galois_closure_quadratic_subfield="Q(sqrt(discriminant))")
 
 
+def non_semistable_control():
+    # In both complex embeddings the Hermitian product of the rational and
+    # imaginary basis vectors has trace zero.
+    root = sp.sqrt(-5)
+    basis = (sp.Integer(1),root)
+    gram = sp.Matrix(2,2,lambda i,j:(
+        basis[i]*sp.conjugate(basis[j])+sp.conjugate(basis[i])*basis[j]).expand())
+    minimum = int(gram[0,0])
+    minimizing_vectors = []
+    # A norm at most 2 forces both integer coordinates to be at most one
+    # in magnitude, since the two positive diagonal entries are at least 2.
+    for a,b in product(range(-1,2),repeat=2):
+        if (a,b)!=(0,0) and (sp.Matrix([[a,b]])*gram*sp.Matrix([a,b]))[0]<=minimum:
+            minimizing_vectors.append([a,b])
+    root_action = sp.Matrix([[0,-5],[1,0]])
+    cyclotomic = {}
+    for n in (2,4,8):
+        generator = sp.zeros(n)
+        for j in range(n-1):
+            generator[j+1,j] = 1
+        generator[0,n-1] = -1
+        traces = {exponent:sp.trace(generator**exponent) for exponent in range(1-n,n)}
+        canonical_gram = sp.Matrix(n,n,lambda i,j:traces[j-i])
+        cyclotomic[n] = {
+            "charpoly":str(generator.charpoly(X).as_expr()),
+            "irreducible":generator.charpoly(X).as_poly().is_irreducible,
+            "canonical_gram":[list(map(int,row)) for row in canonical_gram.tolist()],
+            "canonical_gram_residual":int(sum(a!=0 for a in canonical_gram-n*sp.eye(n))),
+            "isometry_residual":int(sum(a!=0 for a in generator.T*canonical_gram*generator-canonical_gram)),
+        }
+    return {
+        "gram":[list(map(int,row)) for row in gram.tolist()],
+        "basis_norm_squared":[int(gram[j,j]) for j in range(2)],
+        "whole_normalized_determinant_fourth_power":int(gram.det()),
+        "line_normalized_determinant_fourth_power":minimum**2,
+        "quotient_normalized_determinant_squared":int(gram[1,1]),
+        "normalized_determinant_fourth_power_gap":int(gram.det())-minimum**2,
+        "whole_normalized_determinant":str(sp.root(gram.det(),4)),
+        "line_normalized_determinant":str(sp.sqrt(minimum)),
+        "minimum_vectors":minimizing_vectors,
+        "filtration_ranks":[0,1,2],
+        "multiplication_image_of_one":[int(a) for a in root_action[:,0]],
+        "cyclotomic_canonical_controls":cyclotomic,
+    }
+
+
 def run():
     expected = {4:1,8:1,16:1,32:1,64:17,108:19}
     irregular_indices = {37:32,59:44,67:58}
@@ -208,7 +254,29 @@ def run():
         checks[f"ntru/{p}/sample"] = len(row["frobenius_sample"])==50 and all(
             r["squarefree"] and sum(r["cycle_type"])==p for r in row["frobenius_sample"])
         checks[f"ntru/{p}/roots of unity"] = row["x2_plus_1_remainder_over_Q"]!="0" and p%2==1
+    stability = non_semistable_control()
+    inputs["paper1_non_semistable_control"] = {"ring":"Z[sqrt(-5)]","metric":"sum over both complex embeddings",
+                                              "cyclotomic_degrees":[2,4,8]}
+    predictions["paper1_non_semistable_control"] = {"basis_norm_squared":[2,10],"normalized_determinant_fourth_power":20,
+                                                    "canonical_first_line":"Z*1"}
+    measured["paper1_non_semistable_control"] = stability
+    residuals["paper1_non_semistable_control"] = {
+        "basis_gram":[[v-w for v,w in zip(row,expected_row)]
+                      for row,expected_row in zip(stability["gram"],[[2,0],[0,10]])],
+        "norm_fourth_power":stability["whole_normalized_determinant_fourth_power"]-20,
+        "cyclotomic_isometries":{n:row["isometry_residual"]
+                                for n,row in stability["cyclotomic_canonical_controls"].items()},
+    }
+    checks["canonical embedding and cyclotomic action"] = (
+        stability["gram"]==[[2,0],[0,10]] and all(
+            row["irreducible"] and row["canonical_gram_residual"]==row["isometry_residual"]==0
+        for row in stability["cyclotomic_canonical_controls"].values()))
     return result(inputs,predictions,measured,residuals,checks,specification_assertions={
+        "Paper 1 non-semistable control has a unique shortest line that is not ring invariant": (
+            stability["normalized_determinant_fourth_power_gap"]==16
+            and stability["minimum_vectors"]==[[-1,0],[1,0]]
+            and stability["quotient_normalized_determinant_squared"]==10
+            and stability["multiplication_image_of_one"]==[0,1]),
         "disc(X^p-X-1) equals (-1)^(p(p-1)/2) times (p^p-(p-1)^(p-1))": all(
             row["discriminant"] == row["corrected_discriminant"] for row in measured["ntru"].values()
         ),

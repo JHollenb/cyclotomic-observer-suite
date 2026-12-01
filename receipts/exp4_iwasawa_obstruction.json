@@ -23,6 +23,15 @@
       13,
       17
     ],
+    "paper1_non_semistable_control": {
+      "cyclotomic_degrees": [
+        2,
+        4,
+        8
+      ],
+      "metric": "sum over both complex embeddings",
+      "ring": "Z[sqrt(-5)]"
+    },
     "unramified_primes_per_degree": 50
   },
   "measured": {
@@ -6101,12 +6110,192 @@
         "x2_plus_1_divides_reduction_at": [],
         "x2_plus_1_remainder_over_Q": "-1"
       }
+    },
+    "paper1_non_semistable_control": {
+      "basis_norm_squared": [
+        2,
+        10
+      ],
+      "cyclotomic_canonical_controls": {
+        "2": {
+          "canonical_gram": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "canonical_gram_residual": 0,
+          "charpoly": "X**2 + 1",
+          "irreducible": true,
+          "isometry_residual": 0
+        },
+        "4": {
+          "canonical_gram": [
+            [
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4
+            ]
+          ],
+          "canonical_gram_residual": 0,
+          "charpoly": "X**4 + 1",
+          "irreducible": true,
+          "isometry_residual": 0
+        },
+        "8": {
+          "canonical_gram": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ]
+          ],
+          "canonical_gram_residual": 0,
+          "charpoly": "X**8 + 1",
+          "irreducible": true,
+          "isometry_residual": 0
+        }
+      },
+      "filtration_ranks": [
+        0,
+        1,
+        2
+      ],
+      "gram": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "line_normalized_determinant": "sqrt(2)",
+      "line_normalized_determinant_fourth_power": 4,
+      "minimum_vectors": [
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "multiplication_image_of_one": [
+        0,
+        1
+      ],
+      "normalized_determinant_fourth_power_gap": 16,
+      "quotient_normalized_determinant_squared": 10,
+      "whole_normalized_determinant": "sqrt(2)*5**(1/4)",
+      "whole_normalized_determinant_fourth_power": 20
     }
   },
   "mechanics_checks": {
     "Stickelberger/37": true,
     "Stickelberger/59": true,
     "Stickelberger/67": true,
+    "canonical embedding and cyclotomic action": true,
     "class_number/108": true,
     "class_number/16": true,
     "class_number/32": true,
@@ -6154,7 +6343,15 @@
       "59": 44,
       "67": 58
     },
-    "ntru_galois_group": "S_p"
+    "ntru_galois_group": "S_p",
+    "paper1_non_semistable_control": {
+      "basis_norm_squared": [
+        2,
+        10
+      ],
+      "canonical_first_line": "Z*1",
+      "normalized_determinant_fourth_power": 20
+    }
   },
   "residuals": {
     "class_number/108": 0,
@@ -6166,9 +6363,28 @@
     "discriminant/11": 0,
     "discriminant/13": 0,
     "discriminant/17": 0,
-    "discriminant/7": 0
+    "discriminant/7": 0,
+    "paper1_non_semistable_control": {
+      "basis_gram": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cyclotomic_isometries": {
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "norm_fourth_power": 0
+    }
   },
   "specification_assertions": {
+    "Paper 1 non-semistable control has a unique shortest line that is not ring invariant": true,
     "all requested Frobenius witnesses found for every degree": true,
     "disc(X^p-X-1) equals (-1)^(p(p-1)/2) times (p^p-(p-1)^(p-1))": true,
     "full conductor-108 Stickelberger element has a unique zero character": true

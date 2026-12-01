@@ -18,6 +18,7 @@
 | [exp6_bridge1_gram_linearization](exp6_bridge1_gram_linearization.json) | PASS | 0 |
 | [exp7_bridge2_cdw_obstructions](exp7_bridge2_cdw_obstructions.json) | PASS | 0 |
 | [exp8_bridge3_qpe_lag_acquisition](exp8_bridge3_qpe_lag_acquisition.json) | PASS | 0 |
+| [exp9_maximal_real_tower](exp9_maximal_real_tower.json) | PASS | 0 |
 
 The [original specification results](original-specification/SUMMARY.md) preserve the first run and its three discrepancies.
 
@@ -25,8 +26,10 @@ The [original specification results](original-specification/SUMMARY.md) preserve
 
 | Assertion | Status |
 | --- | --- |
+| Paper 1 adjoint involutory subgroup contains 4 and 8 elements including identity | PASS |
 | For m >= d+1, squaring identifies Gamma_m/Gamma_(m+1) with Gamma_(m+d)/Gamma_(m+d+1) | PASS |
 | Two displaced reads at (h, Xh) recover the signed scalar x exactly | PASS |
+| Paper 1 non-semistable control has a unique shortest line that is not ring invariant | PASS |
 | disc(X^p-X-1) equals (-1)^(p(p-1)/2) times (p^p-(p-1)^(p-1)) | PASS |
 | all requested Frobenius witnesses found for every degree | PASS |
 | full conductor-108 Stickelberger element has a unique zero character | PASS |
@@ -40,6 +43,7 @@ The [original specification results](original-specification/SUMMARY.md) preserve
 | identical Hermitian copies fail to give the graph/hermitian/5/2/2 | PASS |
 | image and exact Gram and kernel recovery/hermitian/5/2/2 | PASS |
 | real Gaussian-like amplitudes retain conditional spread | PASS |
+| Paper 1 class-state toy has conditional spread while phase controls have zero entropy | PASS |
 | Iwasawa index/8 | PASS |
 | Iwasawa index/16 | PASS |
 | Iwasawa index/32 | PASS |
@@ -69,6 +73,15 @@ The [original specification results](original-specification/SUMMARY.md) preserve
 | proper gcd from peak differences/697 | PASS |
 | unread position dephasing leaves tick spectrum invariant/697 | PASS |
 | probability-amplitude surrogate peaks at DC/697 | PASS |
+| normalized trace and dual lattice/2 | PASS |
+| prime above two/2 | PASS |
+| fixed-offset kernel and two-offset recovery/2 | PASS |
+| normalized trace and dual lattice/4 | PASS |
+| prime above two/4 | PASS |
+| fixed-offset kernel and two-offset recovery/4 | PASS |
+| normalized trace and dual lattice/8 | PASS |
+| prime above two/8 | PASS |
+| fixed-offset kernel and two-offset recovery/8 | PASS |
 
 All recorded checks passed.
 
@@ -135,6 +148,15 @@ The F₇ two-copy counts are `[1, 8, 8, 8, 8, 8, 8]` and P₂ is `(1 + 12*sqrt(2
 All 8 trace-zero binary matrices obey both dyadic squaring formulas. The mod-8 check covers 64 determinant-one lifts.
 
 From m=d+1 onward, squaring induces a linear isomorphism between **adjacent** graded layers at m and m+d. The quotient from level m to level m+d has d layers. Its order is 2^(d(r²−1)).
+
+### Adjoint 2-group
+
+| Fixture | Ambient Γ size | Integral isometries | Hidden subgroup size | Order-two elements | Maximum exact residual |
+| --- | --- | --- | --- | --- | --- |
+| rank2 | 256 | 8 | 4 | 3 | 0 |
+| rank3 | 262144 | 48 | 8 | 7 | 0 |
+
+The rank-two residual compares the four x-classes modulo 4 with Example 2.7, including the identity. All integral h in the hidden subgroup square to I. The full ambient Γ is nonabelian in both fixtures. [Paper 1, Definitions and results in §2](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
 
 ## 3. Dyadic norm descent and shell ranks
 
@@ -218,6 +240,10 @@ The transposition is extracted by powering the sampled Frobenius when needed. Ir
 
 The exact odd-degree discriminant is (−1)^(p(p−1)/2) · (p^p − (p−1)^(p−1)).
 
+### Non-semistable canonical embedding
+
+The two basis norm squares are 2, 10. The whole lattice has normalized determinant sqrt(2)*5**(1/4) and the unique shortest line has normalized determinant sqrt(2). Multiplication by √−5 sends 1 outside that line. The cyclotomic controls have irreducible isometric generator actions. [Paper 1, §10.3](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
+
 ## 5. Relative-return overlap
 
 | N | Ticks | Relative gcd | Exact overlap | Computed overlap | Overlap residual | Maximum endpoint marginal residual |
@@ -250,6 +276,10 @@ The two-copy simulation covers every coordinate in each case. It processes batch
 The real-amplitude control retains 2.958112 bits of conditional entropy, with a weighted mean largest conditional probability of 0.368760.
 
 The measured graph recovers modular phase-form coefficients. An application to lattice isomorphism requires an input reduction and its own resource analysis.
+
+### Class-state-style control
+
+The Gaussian toy retains 4.383282 bits of conditional entropy. The phase control has 1.82e-30 bits and a graph mass residual of 4.44e-16. The exact tagged witness has 4 nonzero amplitudes in a 25-entry pre-Fourier row, ruling out a single Fourier character. The odd-modulus toy retains a squared-norm tag and fixed auxiliary T. [Paper 1, Definition 3.4](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)
 
 ## 7. Stickelberger indices and scalar lift fibers
 
@@ -291,3 +321,15 @@ The acquisition function uses only the spectrum and N. It tries the nearest boun
 | 697 | 5.2e-17 | 0.020523 | 0.118206 |
 
 A trace-preserving channel on the unread position register leaves the tick statistics invariant. The FFT of position probabilities produces the distinct surrogate reported here. Sequential propagation and the finite peak search establish witness recovery on these fixtures. They measure no quantum circuit complexity or asymptotic success rate.
+
+## 9. Maximal real subfield tower
+
+| N | Chebyshev polynomial | Normalized trace diagonal | Uniformizer norm | Ideal Smith diagonal | Quadrature cases | Nonzero recovery residuals |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | `T**2 - 2` | 1, 2 | 2 | 1, 2 | 12 | 0 |
+| 4 | `T**4 - 4*T**2 + 2` | 1, 2, 2, 2 | 2 | 1, 1, 1, 2 | 20 | 0 |
+| 8 | `T**8 - 8*T**6 + 20*T**4 - 16*T**2 + 2` | 1, 2, 2, 2, 2, 2, 2, 2 | 2 | 1, 1, 1, 1, 1, 1, 1, 2 | 36 | 0 |
+
+The normalized trace basis and its dual agree exactly. The quotient by (2−θ₁) is F₂, and multiplying two trace-dual elements by 4 gives an integral element.
+
+The two real-field offsets h and θ₁h recover x exactly. A fixed-field h has the τ-odd line as its one-read kernel. For general h, the kernel is h times that line. These are displaced-norm checks on the real fields used in Part 3. [Paper 1, Definition 15.1, Lemmas 15.2–15.3, and §23](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf)

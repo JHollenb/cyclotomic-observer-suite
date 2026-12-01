@@ -1,0 +1,1149 @@
+{
+  "inputs": {
+    "N": [
+      2,
+      4,
+      8
+    ],
+    "offsets": [
+      "1",
+      "theta_1^2",
+      "1+theta_1",
+      "theta_1"
+    ],
+    "trace": "field trace divided by N"
+  },
+  "measured": {
+    "2": {
+      "ambient_polynomial_residual": "0",
+      "basis_determinant": 1,
+      "chebyshev_at_2": 2,
+      "dual_basis": [
+        "1",
+        "T/2"
+      ],
+      "dual_pairing_residual": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "dual_product_max_denominator": 1,
+      "dual_scale_coordinates_integral": true,
+      "ideal_smith_diagonal": [
+        1,
+        2
+      ],
+      "irreducible": true,
+      "lower_generator_tau_residual": "0",
+      "lower_polynomial_residual": "0",
+      "norm_2_minus_theta": 2,
+      "odd_basis": [
+        "T"
+      ],
+      "odd_basis_tau_residuals": [
+        "0"
+      ],
+      "odd_offset_witness": "-4",
+      "polynomial": "T**2 - 2",
+      "polynomial_mod_2": "T**2",
+      "quadrature": [
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "0"
+          ],
+          "offset": "1",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": true
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "0"
+          ],
+          "offset": "T**2",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": true
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "-4"
+          ],
+          "offset": "T + 1",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": false
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "-4"
+          ],
+          "offset": "T",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": false
+        }
+      ],
+      "real_roots": 2,
+      "trace_basis": [
+        "1",
+        "T"
+      ],
+      "trace_gram": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "trace_gram_residual": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "4": {
+      "ambient_polynomial_residual": "0",
+      "basis_determinant": 1,
+      "chebyshev_at_2": 2,
+      "dual_basis": [
+        "1",
+        "T/2",
+        "T**2/2 - 1",
+        "T**3/2 - 3*T/2"
+      ],
+      "dual_pairing_residual": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "dual_product_max_denominator": 1,
+      "dual_scale_coordinates_integral": true,
+      "ideal_smith_diagonal": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "irreducible": true,
+      "lower_generator_tau_residual": "0",
+      "lower_polynomial_residual": "0",
+      "norm_2_minus_theta": 2,
+      "odd_basis": [
+        "T",
+        "T**3 - 3*T"
+      ],
+      "odd_basis_tau_residuals": [
+        "0",
+        "0"
+      ],
+      "odd_offset_witness": "-2*T**2",
+      "polynomial": "T**4 - 4*T**2 + 2",
+      "polynomial_mod_2": "T**4",
+      "quadrature": [
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "0",
+            "0"
+          ],
+          "offset": "1",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": true
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "0",
+            "0"
+          ],
+          "offset": "T**2",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": true
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "-2*T**2",
+            "4 - 2*T**2"
+          ],
+          "offset": "T + 1",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": false
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "-2*T**2",
+            "4 - 2*T**2"
+          ],
+          "offset": "T",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": false
+        }
+      ],
+      "real_roots": 4,
+      "trace_basis": [
+        "1",
+        "T",
+        "T**2 - 2",
+        "T**3 - 3*T"
+      ],
+      "trace_gram": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "trace_gram_residual": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "8": {
+      "ambient_polynomial_residual": "0",
+      "basis_determinant": 1,
+      "chebyshev_at_2": 2,
+      "dual_basis": [
+        "1",
+        "T/2",
+        "T**2/2 - 1",
+        "T**3/2 - 3*T/2",
+        "T**4/2 - 2*T**2 + 1",
+        "T**5/2 - 5*T**3/2 + 5*T/2",
+        "T**6/2 - 3*T**4 + 9*T**2/2 - 1",
+        "T**7/2 - 7*T**5/2 + 7*T**3 - 7*T/2"
+      ],
+      "dual_pairing_residual": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "dual_product_max_denominator": 1,
+      "dual_scale_coordinates_integral": true,
+      "ideal_smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "irreducible": true,
+      "lower_generator_tau_residual": "0",
+      "lower_polynomial_residual": "0",
+      "norm_2_minus_theta": 2,
+      "odd_basis": [
+        "T",
+        "T**3 - 3*T",
+        "T**5 - 5*T**3 + 5*T",
+        "T**7 - 7*T**5 + 14*T**3 - 7*T"
+      ],
+      "odd_basis_tau_residuals": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "odd_offset_witness": "-2*T**2",
+      "polynomial": "T**8 - 8*T**6 + 20*T**4 - 16*T**2 + 2",
+      "polynomial_mod_2": "T**8",
+      "quadrature": [
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "offset": "1",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": true
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "offset": "T**2",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": true
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "-2*T**2",
+            "-2*T**4 + 6*T**2",
+            "-2*T**6 + 10*T**4 - 10*T**2",
+            "-2*T**6 + 12*T**4 - 18*T**2 + 4"
+          ],
+          "offset": "T + 1",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": false
+        },
+        {
+          "norm_fixed_subfield_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "odd_basis_reads": [
+            "-2*T**2",
+            "-2*T**4 + 6*T**2",
+            "-2*T**6 + 10*T**4 - 10*T**2",
+            "-2*T**6 + 12*T**4 - 18*T**2 + 4"
+          ],
+          "offset": "T",
+          "quadrature_recovery_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "tau_fixed": false
+        }
+      ],
+      "real_roots": 8,
+      "trace_basis": [
+        "1",
+        "T",
+        "T**2 - 2",
+        "T**3 - 3*T",
+        "T**4 - 4*T**2 + 2",
+        "T**5 - 5*T**3 + 5*T",
+        "T**6 - 6*T**4 + 9*T**2 - 2",
+        "T**7 - 7*T**5 + 14*T**3 - 7*T"
+      ],
+      "trace_gram": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "trace_gram_residual": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  "mechanics_checks": {
+    "exact field and lower descent/2": true,
+    "exact field and lower descent/4": true,
+    "exact field and lower descent/8": true
+  },
+  "mechanics_pass": true,
+  "notes": [
+    "The trace is computed from multiplication matrices, and the Chebyshev polynomial is checked independently in Q[z]/(z^(2N)+1).",
+    "The displaced norm read is linear in x. The basis checks establish arbitrary x for each tested offset.",
+    "For general nonzero h the one-read kernel is h times the tau-odd line. The unscaled tau-odd line is the kernel for fixed-field offsets.",
+    "A totally real field contains no square root of -1. The quadrature identity uses tau(theta_1)=-theta_1 and division in the real field."
+  ],
+  "predictions": {
+    "fixed_offset_kernel": "tau-odd subspace for each nonzero tau-fixed offset",
+    "ideal_index": 2,
+    "normalized_trace_gram": "diag(1,2,...,2)",
+    "quadrature": "x=(B_h-B_(theta_1 h)/theta_1)/(2*tau(h))"
+  },
+  "residuals": {
+    "2": {
+      "ambient_polynomial": "0",
+      "dual": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "ideal_norm": 0,
+      "lower_polynomial": "0",
+      "quadrature": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "trace": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "4": {
+      "ambient_polynomial": "0",
+      "dual": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "ideal_norm": 0,
+      "lower_polynomial": "0",
+      "quadrature": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "trace": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "8": {
+      "ambient_polynomial": "0",
+      "dual": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "ideal_norm": 0,
+      "lower_polynomial": "0",
+      "quadrature": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "trace": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  "specification_assertions": {
+    "fixed-offset kernel and two-offset recovery/2": true,
+    "fixed-offset kernel and two-offset recovery/4": true,
+    "fixed-offset kernel and two-offset recovery/8": true,
+    "normalized trace and dual lattice/2": true,
+    "normalized trace and dual lattice/4": true,
+    "normalized trace and dual lattice/8": true,
+    "prime above two/2": true,
+    "prime above two/4": true,
+    "prime above two/8": true
+  }
+}

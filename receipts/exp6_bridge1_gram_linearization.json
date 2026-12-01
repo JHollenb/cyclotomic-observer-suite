@@ -194,6 +194,17 @@
         "rank": 2
       }
     },
+    "paper1_class_state_toy": {
+      "T": [
+        1
+      ],
+      "n": 2,
+      "positive_energy_max": 5,
+      "q": 5,
+      "rank": 1,
+      "representatives": "centered coefficient vectors",
+      "tag": "squared norm, retained orthogonally for each copy and ignored when reading (a,y)"
+    },
     "real_control": {
       "alpha": 0.4,
       "n": 2,
@@ -348,6 +359,34 @@
           ]
         ]
       }
+    },
+    "paper1_class_state_toy": {
+      "auxiliary_T": [
+        1
+      ],
+      "class_entropy_bits": 4.383281841041043,
+      "class_graph_mass": 0.05717024383666655,
+      "class_norm_residual": 6.661338147750939e-16,
+      "cutoff": 5,
+      "exact_witness": {
+        "a": 0,
+        "pre_fft_row_nonzeros": 4,
+        "row_width": 25,
+        "tags": [
+          1,
+          1
+        ]
+      },
+      "gaussian_exponent": "-squared_norm/2",
+      "phase_entropy_bits": 1.8237174551127683e-30,
+      "phase_graph_mass_residual": 4.440892098500626e-16,
+      "phase_norm_residual": 4.440892098500626e-16,
+      "tags": [
+        1,
+        2,
+        4,
+        5
+      ]
     },
     "real_control": {
       "conditional_entropy_bits": 2.958112189265611,
@@ -701,6 +740,7 @@
     }
   },
   "mechanics_checks": {
+    "Paper 1 toy states normalize and phase graph closes": true,
     "finite arithmetic and graph replay/hermitian/3/2/2": true,
     "finite arithmetic and graph replay/hermitian/5/2/2": true,
     "finite arithmetic and graph replay/singular/5/2/2": true,
@@ -718,6 +758,11 @@
   ],
   "predictions": {
     "hermitian": "conjugate-pair trace quadrature gives the graph",
+    "paper1_class_state_toy": {
+      "class_entropy": "strictly positive",
+      "exact_witness": "a row with both zero and nonzero amplitudes cannot be a single Fourier character",
+      "phase_entropy_bits": 0
+    },
     "single_copy": "uniform on the additive image of Q",
     "two_copy": "graph of Q, including when singular"
   },
@@ -733,6 +778,12 @@
       "exact_kernel": 0,
       "single_copy_probability": 2.8189256484623115e-18,
       "two_copy_vector": 2.474011955390425e-16
+    },
+    "paper1_class_state_toy": {
+      "class_norm_residual": 6.661338147750939e-16,
+      "phase_entropy_bits": 1.8237174551127683e-30,
+      "phase_graph_mass_residual": 4.440892098500626e-16,
+      "phase_norm_residual": 4.440892098500626e-16
     },
     "real_control": {
       "identity_graph_residual": 1.4126030479313603
@@ -769,6 +820,7 @@
     }
   },
   "specification_assertions": {
+    "Paper 1 class-state toy has conditional spread while phase controls have zero entropy": true,
     "identical Hermitian copies fail to give the graph/hermitian/3/2/2": true,
     "identical Hermitian copies fail to give the graph/hermitian/5/2/2": true,
     "image and exact Gram and kernel recovery/hermitian/3/2/2": true,

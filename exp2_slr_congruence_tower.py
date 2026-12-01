@@ -1,6 +1,6 @@
 """Exact center, matrix order, and ramified squaring experiments."""
 
-from itertools import product
+from itertools import permutations, product
 from math import gcd, prod
 
 import sympy as sp
@@ -133,6 +133,76 @@ def ramified_rows(k, r):
     return rows
 
 
+def adjoint_group(basis, expected_x=None):
+    """Enumerate O(UᵀU) through the signed permutations of the standard lattice."""
+    r = basis.rows
+    I = sp.eye(r)
+    G = basis.T*basis
+    inverse_basis = basis.inv()
+    inverse_G = G.inv()
+    q = 4
+
+    def entries(matrix):
+        return [list(map(int,row)) for row in matrix.tolist()]
+
+    def multiply(x,y):
+        return (x+y+2*x*G*y)%q
+
+    isometries = []
+    hidden = []
+    for perm,signs in product(permutations(range(r)),product((-1,1),repeat=r)):
+        permutation = sp.zeros(r)
+        for j,i in enumerate(perm):
+            permutation[i,j] = signs[j]
+        h = inverse_basis*permutation*basis
+        isometries.append(h)
+        if (h-I)%2 == sp.zeros(r):
+            hidden.append(h)
+    xs = [(h-I)*inverse_G/2 for h in hidden]
+    x_mod4 = [x%q for x in xs]
+    encoded = {tuple(x) for x in x_mod4}
+    square_errors = sum(h*h!=I for h in hidden)
+    gram_errors = sum(h.T*G*h!=G for h in isometries)
+    torsion_kernel_errors = sum((h-I)%4 == sp.zeros(r) and h!=I for h in isometries)
+    projection_errors = 0
+    for h in hidden:
+        p = (I-h)/2
+        projection_errors += int(p*p!=p or p.T*G!=G*p or any(a.q!=1 for a in p))
+    table_errors = sum(
+        multiply(x,y) != ((h*g-I)*inverse_G/2)%q or tuple(multiply(x,y)) not in encoded
+        for (x,h),(y,g) in product(zip(x_mod4,hidden),repeat=2)
+    )
+    # The formal product representation gives associativity. For unimodular
+    # G, reduction of I+2*x*G modulo 8 is faithful on x modulo 4.
+    x = sp.Matrix(r,r,sp.symbols(f"x:{r*r}"))
+    y = sp.Matrix(r,r,sp.symbols(f"y:{r*r}"))
+    representation_error = ((I+2*x*G)*(I+2*y*G)-(I+2*(x+y+2*x*G*y)*G)).applyfunc(sp.expand)
+    # The same expansion checks an inverse on both sides modulo 4.
+    inverse = -x+2*x*G*x
+    inverse_residuals = [(x+inverse+2*x*G*inverse)/4,(inverse+x+2*inverse*G*x)/4]
+    inverse_errors = sum(any(coefficient.q!=1 for coefficient in sp.Poly(a,*x).coeffs())
+                         for residual in inverse_residuals for a in residual)
+    P,Q = sp.zeros(r),sp.zeros(r)
+    P[0,0],Q[0,1] = 1,1
+    noncommuting_x,noncommuting_y = P*inverse_G%q,Q*inverse_G%q
+    expected_mismatches = (len(encoded^{tuple(a%q) for a in expected_x})
+                           if expected_x is not None else 0)
+    return {
+        "basis":entries(basis),"gram":entries(G),"gram_determinant":int(G.det()),
+        "ambient_size":q**(r*r),"integral_isometry_count":len(isometries),"hidden_size":len(hidden),
+        "identity_count":sum(h==I for h in hidden),"order_two_count":sum(h!=I and h*h==I for h in hidden),
+        "x_mod4":[entries(a) for a in x_mod4],"h_mod4":[entries(h%4) for h in hidden],
+        "expected_x_mod4":[entries(x%q) for x in expected_x] if expected_x is not None else None,
+        "faithful_hidden_classes":len(encoded),
+        "ambient_noncommutative_witness":[entries(noncommuting_x),entries(noncommuting_y)],
+        "ambient_noncommutative":multiply(noncommuting_x,noncommuting_y)!=multiply(noncommuting_y,noncommuting_x),
+        "residuals":{"isometry":gram_errors,"square":square_errors,"kernel_mod4":torsion_kernel_errors,
+                     "projection":projection_errors,"hidden_product":table_errors,
+                     "ambient_representation":int(representation_error!=sp.zeros(r)),
+                     "ambient_inverse":inverse_errors,"paper_x_mod4":expected_mismatches},
+    }
+
+
 def run():
     center_sizes = {2: [1,2,4,4,4,4], 3: [1]*6, 4: [1,2,4,8,8,8]}
     inputs = {"primes": [2,109], "ranks": [2,3,4], "center_levels": list(range(1,7)),
@@ -230,7 +300,30 @@ def run():
             and row["quadratic_measured_level"] == row["quadratic_expected_level"]
             and row["square_measured_level"] == min(row["quadratic_expected_level"],row["linear_expected_level"])
             for row in rows) and threshold == d+1)
+    example_x = [sp.zeros(2),sp.Matrix([[-1,1],[1,-1]]),
+                 sp.Matrix([[-1,2],[2,-4]]),sp.Matrix([[-2,3],[3,-5]])]
+    adjoint = {
+        "rank2":adjoint_group(sp.Matrix([[2,1],[1,1]]),example_x),
+        "rank3":adjoint_group(sp.Matrix([[1,1,0],[0,1,1],[0,0,1]])),
+    }
+    inputs["paper1_adjoint_group"] = {"kappa":3,"x_modulus":4,"action_modulus":8,
+                                      "basis_change":{k:row["basis"] for k,row in adjoint.items()}}
+    predictions["paper1_adjoint_group"] = {
+        "hidden_sizes":[4,8],"law":"x+y+2xGy modulo 4",
+        "hidden_subgroup":"integral isometries equal to I modulo 2, including the identity",
+        "example_2_7_gram":[[5,3],[3,2]],
+    }
+    measured["paper1_adjoint_group"] = adjoint
+    residuals["paper1_adjoint_group"] = {key:row["residuals"] for key,row in adjoint.items()}
+    checks["adjoint group law, projections and exact isometry squares"] = all(
+        row["gram_determinant"]==1 and row["ambient_noncommutative"]
+        and row["hidden_size"]==row["faithful_hidden_classes"]
+        and not any(row["residuals"].values()) for row in adjoint.values())
     return result(inputs, predictions, measured, residuals, checks, specification_assertions={
+        "Paper 1 adjoint involutory subgroup contains 4 and 8 elements including identity": (
+            adjoint["rank2"]["gram"]==predictions["paper1_adjoint_group"]["example_2_7_gram"]
+            and [row["hidden_size"] for row in adjoint.values()]==[4,8]
+            and [row["order_two_count"] for row in adjoint.values()]==[3,7]),
         "For m >= d+1, squaring identifies Gamma_m/Gamma_(m+1) with Gamma_(m+d)/Gamma_(m+d+1)": all(
             checks[f"ramified symbolic r={r}"] and checks[f"determinant differential r={r}"]
             for r in inputs["ramified_ranks"]

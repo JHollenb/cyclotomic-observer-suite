@@ -189,6 +189,50 @@ class PhaseSpace:
         raise ArithmeticError("sampled graph inputs failed to contain a module basis")
 
 
+def class_state_control(space):
+    """Compare an odd-modulus Gaussian class-label toy with a phase graph."""
+    q,N = space.q,space.size
+    centered = (space.vectors+q//2)%q-q//2
+    energies = np.sum(centered**2,axis=1)
+    tags = sorted({int(e) for e in energies if 0<e<=5})
+    u = space.indices(pow(2,-1,q)*(space.vectors[:,None,:]+space.vectors[None,:,:]))
+    v = space.indices(-pow(2,-1,q)*((space.vectors[:,None,:]-space.vectors[None,:,:])@space.zeta_matrix))
+    gaussian = np.exp(-energies/2)*(np.isin(energies,tags))
+    gaussian /= np.linalg.norm(gaussian)
+    sectors = [gaussian*(energies==tag) for tag in tags]
+
+    def read(second_register_rows):
+        return fftn(second_register_rows.reshape(N,q,q),axes=(1,2),norm="ortho").reshape(N,N)
+
+    class_probabilities = sum(abs(read(left[u]*right[v]))**2 for left in sectors for right in sectors)
+    phase = space.root[space.phases]/np.sqrt(N)
+    phase_probabilities = abs(read(phase[u]*phase[v]))**2
+
+    def conditional_entropy(probabilities):
+        row_mass = probabilities.sum(axis=1,keepdims=True)
+        conditional = np.divide(probabilities,row_mass,out=np.zeros_like(probabilities),where=row_mass>0)
+        positive = conditional>0
+        terms = np.zeros_like(conditional)
+        terms[positive] = -probabilities[positive]*np.log2(conditional[positive])
+        return float(terms.sum())
+
+    frequencies = space.indices(space.dual(space.vectors[space.images],False))
+    graph_mass = float(phase_probabilities[np.arange(N),frequencies].sum())
+    # In the a=0, both-tags=1 sector, the pre-Fourier row has nonzero
+    # entries only where both representatives have energy one.
+    exact_support = int(np.count_nonzero((energies[u[0]]==1)&(energies[v[0]]==1)))
+    return {
+        "tags":tags,"gaussian_exponent":"-squared_norm/2","cutoff":5,"auxiliary_T":[1],
+        "class_entropy_bits":conditional_entropy(class_probabilities),
+        "phase_entropy_bits":conditional_entropy(phase_probabilities),
+        "class_norm_residual":abs(float(class_probabilities.sum())-1),
+        "phase_norm_residual":abs(float(phase_probabilities.sum())-1),
+        "phase_graph_mass_residual":abs(graph_mass-1),
+        "class_graph_mass":float(class_probabilities[np.arange(N),frequencies].sum()),
+        "exact_witness":{"a":0,"tags":[1,1],"pre_fft_row_nonzeros":exact_support,"row_width":N},
+    }
+
+
 def run():
     X = Symbol("X")
     cases = [
@@ -251,6 +295,26 @@ def run():
     residuals["real_control"] = {"identity_graph_residual":negative["vector_residual"]}
     checks["real control records finite amplitudes"] = np.isfinite(negative["conditional_entropy_bits"])
     spec["real Gaussian-like amplitudes retain conditional spread"] = negative["conditional_entropy_bits"]>0
+    toy = class_state_control(control)
+    inputs["paper1_class_state_toy"] = {
+        "q":5,"n":2,"rank":1,"representatives":"centered coefficient vectors",
+        "positive_energy_max":toy["cutoff"],"T":toy["auxiliary_T"],
+        "tag":"squared norm, retained orthogonally for each copy and ignored when reading (a,y)",
+    }
+    predictions["paper1_class_state_toy"] = {
+        "phase_entropy_bits":0,"class_entropy":"strictly positive",
+        "exact_witness":"a row with both zero and nonzero amplitudes cannot be a single Fourier character",
+    }
+    measured["paper1_class_state_toy"] = toy
+    residuals["paper1_class_state_toy"] = {key:toy[key] for key in
+                                          ("class_norm_residual","phase_norm_residual","phase_graph_mass_residual",
+                                           "phase_entropy_bits")}
+    checks["Paper 1 toy states normalize and phase graph closes"] = max(
+        residuals["paper1_class_state_toy"].values())<TOL
+    witness = toy["exact_witness"]
+    spec["Paper 1 class-state toy has conditional spread while phase controls have zero entropy"] = (
+        0<witness["pre_fft_row_nonzeros"]<witness["row_width"]
+        and toy["class_entropy_bits"]>0 and abs(toy["phase_entropy_bits"])<TOL)
     return result(inputs,predictions,measured,residuals,checks,specification_assertions=spec,notes=[
         "Bounded coefficient arrays use exact integers before roots of unity are introduced. Testing basis vectors and their pair sums determines every coefficient of the quadratic identity.",
         "Each row of the two-copy state is simulated in full, using contiguous batches. Module bases are accepted only when their coefficient expansion is invertible.",
