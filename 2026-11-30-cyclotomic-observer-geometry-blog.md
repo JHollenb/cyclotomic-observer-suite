@@ -15,6 +15,8 @@ related:
 
 # Seeing What Single Measurements Miss in Post-Quantum Rings
 
+A single measurement can hide a pattern that a second, carefully chosen measurement reveals. We ran nine experiments to see when that works in the mathematical rings used by post-quantum cryptography. The experiments use prepared states and small arithmetic examples to show exactly what each measurement can recover. Deployed encryption is outside their scope.
+
 Modern post-quantum cryptography—the math designed to keep the internet secure once large quantum computers exist—relies heavily on **power-of-two cyclotomic rings**, written $R_k = \mathbb{Z}[\zeta_{2^k}]$ and $R_q = \mathbb{Z}_q[X]/(X^n+1)$. NIST's standards **ML-KEM**, **ML-DSA**, and **Falcon** all live here because these rings are fast, clean, and packed with symmetry.
 
 Today (November 30, 2026), Anthropic put those exact rings in the global spotlight by releasing **four Lean 4–formalized papers on lattice cryptography** (`anthropics/formal-math`, PR #66)—headlined by a 283-page "galactic" quasi-polynomial quantum algorithm for integral lattices and small-rank module lattices over power-of-two cyclotomic rings.
@@ -35,7 +37,7 @@ With **one copy**, squaring erases signs and drops half of all phase labels in e
 
 Lifting this to **rank-$r$ lattice Gram matrices** $Q = B^T B \in \operatorname{Sym}_r(R_q)$ turns a flat single-copy QFT into an exact **linear graph state** $|R_q|^{-r/2}\sum_a |a\rangle |Qa\rangle$, verified across all 7 symmetric and Hermitian fixtures down to a **$4.30 \times 10^{-16}$ residual on a 43,046,721-coordinate state**.
 
-**The class-state boundary:** Does this two-copy trick collapse the $\sim 2^{840}$ copies of the quantum "class state" $\Theta$ needed by Anthropic Paper 1? **No—and our negative controls prove why.** Paper 1's class state (`Definition 3.4`) uses *real positive Gaussian amplitudes*, not quadratic phases. A real-amplitude Regev Gaussian state retains **$2.958$ bits** of conditional entropy under $T_{\zeta_4}$, and a tagged real-Gaussian class-state toy modeling `Definition 3.4` retains **$4.383$ bits** (versus **$1.82 \times 10^{-30}$ bits** for the quadratic-phase control).
+**The class-state boundary.** Paper 1's class state (Definition 3.4) uses real positive Gaussian amplitudes and orthogonal tags. A real-amplitude Regev-style Gaussian control retains **$2.958$ bits** of conditional entropy under the two-copy transform. An odd-modulus ($q=5$) real-Gaussian tagged toy models the amplitude and tag structure and retains **$4.383$ bits**, compared with **$1.82 \times 10^{-30}$ bits** for the quadratic-phase control. Paper 1's class state uses $2^\kappa$ precision, and its copy cost is a separate question.
 
 ---
 
